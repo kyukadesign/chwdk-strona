@@ -1,0 +1,33 @@
+# Automat: po kazdej zmianie tresci sklada index.html ze wzorca i plikow tresc-*.json.
+name: Zbuduj strone
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tresc-*.json"
+      - "szablon.html"
+      - "bloki.py"
+      - "build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  buduj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zloz index.html
+        run: python3 build.py index.html
+
+      - name: Zapisz, jesli cos sie zmienilo
+        run: |
+          git config user.name "Automat ChWDK"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --staged --quiet && echo "Bez zmian" && exit 0
+          git commit -m "Automat: przebuduj index.html"
+          git push
