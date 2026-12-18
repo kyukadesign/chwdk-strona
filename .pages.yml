@@ -110,6 +110,26 @@ content:
           - { name: tytul, label: Tytuł (dla odtwarzacza), type: string, hidden: true }
           - { name: miejsce_atrybut, label: Miejsce (dla odtwarzacza), type: string, hidden: true }
 
+  - name: nowiny
+    label: Aktualności
+    type: file
+    path: tresc-nowiny.json
+    format: json
+    fields:
+      - { name: eyebrow, label: Napis nad tytułem, type: string }
+      - { name: tytul, label: Tytuł sekcji, type: string, description: "Można użyć <em>kursywy</em>" }
+      - name: wpisy
+        label: Wpisy
+        type: object
+        list: true
+        fields:
+          - { name: tytul, label: Tytuł wpisu, type: string }
+          - { name: data, label: Data, type: string, description: "Np. 21 grudnia 2026, godz. 19.00" }
+          - { name: tekst, label: Treść, type: rich-text, description: "Każdy akapit w osobnej linii" }
+          - { name: yt, label: Film z YouTube, type: string, description: "Tylko identyfikator, np. hgRoMK2JmJQ — zostaw puste, jeśli wpis ma zdjęcie" }
+          - { name: foto, label: Zdjęcie, type: image, description: "Zostaw puste, jeśli wpis ma film" }
+          - { name: foto_alt, label: Opis zdjęcia, type: string, description: "Dla osób niewidomych i wyszukiwarek" }
+
   - name: kalendarium
     label: Historia (oś czasu)
     type: file
