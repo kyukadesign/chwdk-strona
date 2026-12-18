@@ -110,12 +110,17 @@ def nowiny_html(d):
         if yt:
             cz.append('    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="%s" '
                       'aria-label="Odtwórz zapowiedź: %s">'
-                      '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
+                      '<img src="https://i.ytimg.com/vi/%s/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" '
+                      'onerror="this.onerror=null;this.src=&quot;https://i.ytimg.com/vi/%s/hqdefault.jpg&quot;">'
                       '<span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'
-                      '</button></div>' % (yt, w.get("tytul", ""), yt))
+                      '</button></div>' % (yt, w.get("tytul", ""), yt, yt))
         elif w.get("foto"):
-            cz.append('    <div class="now-foto"><img src="%s" alt="%s" width="1400" height="787" loading="lazy" decoding="async"></div>'
-                      % (sciezka(w["foto"]), w.get("foto_alt", "")))
+            cz.append('    <div class="now-foto"><button type="button" class="gl-btn now-lupa" '
+                      'data-duze="%s" data-opis="%s" data-miejsce="%s" aria-label="Powiększ zdjęcie: %s">'
+                      '<img src="%s" alt="%s" width="1400" height="787" loading="lazy" decoding="async">'
+                      '</button></div>'
+                      % (sciezka(w["foto"]), w.get("tytul", ""), w.get("data", ""), w.get("tytul", ""),
+                         sciezka(w["foto"]), w.get("foto_alt", "")))
         cz.append('    <div class="now-txt">')
         cz.append('      <p class="now-data">%s</p>' % w.get("data", ""))
         cz.append('      <h3 class="now-tytul">%s</h3>' % w.get("tytul", ""))

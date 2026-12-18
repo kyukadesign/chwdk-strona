@@ -1,82 +1,87 @@
-# Jak edytować stronę CHWDK
+# Jak edytować stronę ChWDK
 
-Strona to **jeden plik `index.html`** + zdjęcia leżące obok niego, w głównym folderze repozytorium. Nie ma tu żadnego frameworka ani budowania — to, co zapiszesz, trafia na stronę.
+Strona składa się z dwóch rzeczy: **treści** (teksty, koncerty, zdjęcia w galerii)
+i **wyglądu** (układ, kolory, odstępy). Edytuje się je w innych miejscach.
 
-## Jak to działa
+Adres strony: **chwdk.netlify.app**
 
-1. Zmieniasz plik na GitHubie (ikona ołówka przy pliku albo klawisz `.` — otwiera edytor w przeglądarce) i klikasz **Commit changes**.
-2. Netlify po ok. minucie sam publikuje nową wersję na **chwdk.netlify.app**.
-3. Każda wersja jest zapisana. Gdy coś się rozsypie: Netlify → **Deploys** → wybierz poprzednią wersję → **Publish deploy** (natychmiastowy powrót), a potem spokojnie popraw kod.
+---
 
-**Bezpieczniejsza droga przy większych zmianach:** przy „Commit changes” wybierz *Create a new branch and start a pull request*. Netlify zrobi wtedy **podgląd pod osobnym adresem** (link pojawi się w pull requeście). Jeśli wszystko wygląda dobrze — *Merge* i zmiana idzie na stronę.
+## Treść — w panelu
 
-Po każdej zmianie zerknij na stronę także **na telefonie**.
+Wejdź na **app.pagescms.org** i zaloguj się przez **GitHub**.
 
-## Mapa pliku `index.html`
+> Trzeba wybrać GitHub. Po zalogowaniu przez Google albo mailem panel nie widzi
+> repozytorium i pokazuje „No projects yet".
 
-Sekcje są oznaczone komentarzami — szukaj ich (Ctrl/Cmd+F):
+Po zalogowaniu wybierz **chwdk-strona**. W środku są wszystkie teksty, poukładane
+w sekcje:
 
-| Komentarz | Co tam jest |
+| Sekcja w panelu | Co zmienia |
 |---|---|
-| `<!-- HERO -->` | zdjęcie główne, tytuł, przyciski |
-| `<!-- MANIFEST -->` | „Kim jesteśmy” — krótkie przedstawienie |
-| `<!-- KURNIK -->` | „Poznaj kurnik” — nagłówek; **skład chóru jest niżej w skrypcie**, na liście `CHOR` |
-| `<!-- DYRYGENTKA -->` | „Za pulpitem” — Aleksandra Kopp |
-| `<!-- POSŁUCHAJ NAS -->` | filmy z YouTube (odtwarzacz + lista) |
-| `<!-- AKTUALNOŚCI -->` | kalendarz koncertów + plakat |
-| `<!-- O NAS -->` | „Skąd przyszłyśmy” |
-| `<!-- KALENDARIUM -->` | „Nasza droga” — oś czasu |
-| `<!-- GALERIA ROZSZERZONA -->` | galeria zdjęć |
-| `<!-- REPERTUAR -->` | „Co śpiewamy” |
-| `<!-- ENGLISH -->` | wersja dla partnerów zagranicznych |
-| `<!-- FORMULARZ -->` | „Zaproś nas” + formularz |
-| `<!-- STOPKA -->` | stopka z linkami |
+| Kalendarz koncertów | daty i miejsca występów, dopisek pod listą |
+| Skład chóru | chórzystki i ich głosy, tekst o dyrygentce |
+| Galeria zdjęć | albumy i podpisy pod zdjęciami |
+| Nagrania (YouTube) | filmy, opis, adres kanału |
+| Aktualności | wpisy „Co u nas" — tekst, data, film lub zdjęcie |
+| Historia (oś czasu) | wpisy w kalendarium |
+| Repertuar | karty z rodzajami muzyki |
+| Strona główna i stopka | hasło w nagłówku, dane w stopce |
+| O nas, Zespół, Dyrygentka | teksty wstępne w tych sekcjach |
+| Wersja angielska | sekcja „ChWDK in English" |
+| Formularz kontaktowy | etykiety pól i teksty formularza |
 
-Zwykłe teksty zmieniasz po prostu w HTML-u. Polskich „sierotek” (a, i, o, u, w, z na końcu linii) nie trzeba pilnować — strona poprawia je sama.
+Zmieniasz, klikasz **Save**. Strona aktualizuje się sama, zwykle w kilkanaście sekund.
 
-## Częste zadania
+---
 
-### Nowy koncert
-W `<!-- AKTUALNOŚCI -->` skopiuj linię koncertu i separator:
-```html
-<div class="aktual-miejsce"><strong>20.09</strong> · Milanówek, Sploty</div>
-<hr class="aktual-sep">
-```
-Nowy miesiąc: `<div class="aktual-date">październik 2026</div>`.
+## Wygląd — plik `szablon.html`
 
-### Osoba w kurniku
-W skrypcie szukaj `var CHOR=[` — jedna osoba to jedna linia:
-```js
-{"imie": "Ela", "glos": "mezzosopran", "foto": null, "rot": 1.2, "dy": 2, "kolor": 1, "grzebien": 0, "odbicie": 1, "skrzydlo": 0},
-```
-- `glos`: `"sopran"`, `"mezzosopran"` albo `"alt"`
-- `foto`: `null` = kura bez zdjęcia. **Zdjęcie do kurnika wymaga obróbki** (wycięcie tła, kadr 319×380 px z głową w tej samej skali co u innych, wpis w `GLOWY`) — zdjęcie prześlij do osoby, która przygotowuje wycinki.
-- kolejność na liście = kolejność na grzędzie; rozmiar kur przelicza się sam.
-- dyrygentka: `var DYR=` tuż pod listą.
+Układ, kolory, odstępy, czcionki i skrypty są w `szablon.html` — tu edytuje się
+normalnie, przez GitHuba (ikona ołówka przy pliku albo klawisz `.`).
 
-### Zdjęcie w galerii
-Potrzebne są **dwa pliki** (wgraj je do głównego folderu): miniatura `gal-NAZWA.jpg` (dłuższy bok 860 px) i duże `gal-NAZWA-d.jpg` (dłuższy bok 1600 px). Potem skopiuj istniejący `<figure class="gl-el">…</figure>` i zmień:
-- `data-duze="gal-NAZWA-d.jpg"`, `src="gal-NAZWA.jpg"`
-- `width` i `height` — **prawdziwe wymiary miniatury** (np. 860 i 645); od nich zależy układ rzędów
-- `data-opis`, `alt`, `aria-label`, tekst w `gl-podpis` — podpis zdjęcia; `data-miejsce` — miejsce i data
-- `data-i` — kolejny numer (dla porządku)
+Sekcje są opisane komentarzami, więc szuka się ich przez Ctrl/Cmd+F:
+`HERO`, `MANIFEST`, `GRZĘDA` (kurnik), `DYRYGENTKA`, `POSŁUCHAJ NAS`,
+`AKTUALNOŚCI` (kalendarz), `O NAS`, `KALENDARIUM`, `GALERIA`, `REPERTUAR`,
+`ENGLISH`, `FORMULARZ`.
 
-Galeria sama układa się w równe rzędy.
+W miejscach, gdzie wchodzi treść z panelu, stoją znaczniki w podwójnych
+nawiasach klamrowych, np. `{{onas_tekst}}`. Nie usuwaj ich — bez nich strona
+się nie zbuduje.
 
-### Film z YouTube
-W `<!-- POSŁUCHAJ NAS -->` skopiuj jedną pozycję listy `<li><button class="pos-poz" …>` i zmień `data-yt` (ID filmu — to, co jest po `v=` w linku), `data-tytul`, `data-miejsce` oraz teksty w `<b>` i `<span>`. Miniatura: `yt-ID.jpg` (720×405 px). Liczbę nagrań w nagłówku listy (`Wszystkie nagrania <span>7</span>`) popraw ręcznie.
+---
 
-## Czego nie ruszać
+## Czego nie ruszać: `index.html`
 
-- **`id="…"` sekcji** (np. `id="galeria"`) — korzystają z nich linki w menu.
-- **Formularz:** atrybuty `name="kontakt"`, `data-netlify`, `netlify-honeypot` i ukryte pola `form-name`, `temat`. Zmiana nazwy formularza = zgłoszenia przestaną trafiać do Netlify.
-- **Bloki `<style>` i `<script>`** — tylko jeśli wiesz, co robisz (wyjątek: lista `CHOR`).
-- **Nazwy klas** — od nich zależy wygląd.
+**`index.html` składa się automatycznie.** Po każdej zmianie treści albo szablonu
+automat (GitHub Actions) buduje ten plik od nowa i zapisuje jako „Automat ChWDK".
 
-## Podgląd u siebie (opcjonalnie)
+Dlatego ręczna poprawka w `index.html` zniknie przy najbliższym zapisie z panelu.
+Jeśli coś trzeba zmienić — zmień to w panelu albo w `szablon.html`.
 
-Otwarcie `index.html` z dysku działa, ale filmy z YouTube i formularz wtedy nie ruszą. Lepiej uruchomić prosty serwer w folderze strony:
-```
-python3 -m http.server 8000
-```
-i wejść na http://localhost:8000. Formularz i tak działa tylko na Netlify.
+---
+
+## Zdjęcia
+
+Pliki leżą luzem w głównym folderze repozytorium (bez podfolderów — Safari nie
+potrafi ich wgrywać). Nowe wgrywa się przez **Add file → Upload files**.
+
+Zdjęcia do galerii idą parami: mniejsze do miniatury (szerokość ok. 860 px)
+i większe do powiększenia (ok. 1800 px), nazwane tak samo, z `-d` na końcu nazwy
+tej większej.
+
+Portrety chórzystek w kurniku są wycinane ręcznie (319×380 px) i dopisywane
+w pliku `tresc-kadry-glow.json` — tego celowo nie ma w panelu.
+
+---
+
+## Jak cofnąć zmianę
+
+Netlify → **Deploys** → wybierz wcześniejszą wersję → **Publish deploy**.
+Strona wraca natychmiast, a poprawkę można zrobić na spokojnie.
+
+Przy większej zmianie w `szablon.html` warto przy zapisie wybrać
+*Create a new branch and start a pull request* — Netlify zrobi wtedy podgląd pod
+osobnym adresem i można obejrzeć efekt przed wrzuceniem na stronę.
+
+Po każdej zmianie warto zerknąć na stronę także na telefonie.

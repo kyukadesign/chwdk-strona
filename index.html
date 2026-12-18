@@ -1114,7 +1114,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <h2 class="h2">Co u <em>nas</em></h2>
   </div>
   <article class="now-wpis now-pion">
-    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="hgRoMK2JmJQ" aria-label="Odtwórz zapowiedź: Wieczór kolęd w bibliotece"><img src="https://i.ytimg.com/vi/hgRoMK2JmJQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="hgRoMK2JmJQ" aria-label="Odtwórz zapowiedź: Wieczór kolęd w bibliotece"><img src="https://i.ytimg.com/vi/hgRoMK2JmJQ/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;https://i.ytimg.com/vi/hgRoMK2JmJQ/hqdefault.jpg&quot;"><span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
     <div class="now-txt">
       <p class="now-data">21 grudnia 2026, godz. 19.00</p>
       <h3 class="now-tytul">Wieczór kolęd w bibliotece</h3>
@@ -1122,7 +1122,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     </div>
   </article>
   <article class="now-wpis">
-    <div class="now-foto"><img src="news-pruszkow.jpg" alt="Chór ChWDK na scenie Miejskiego Ośrodka Kultury „Kamyk” w Pruszkowie" width="1400" height="787" loading="lazy" decoding="async"></div>
+    <div class="now-foto"><button type="button" class="gl-btn now-lupa" data-duze="news-pruszkow.jpg" data-opis="Pastorałka w Pruszkowie" data-miejsce="12 grudnia 2026" aria-label="Powiększ zdjęcie: Pastorałka w Pruszkowie"><img src="news-pruszkow.jpg" alt="Chór ChWDK na scenie Miejskiego Ośrodka Kultury „Kamyk” w Pruszkowie" width="1400" height="787" loading="lazy" decoding="async"></button></div>
     <div class="now-txt">
       <p class="now-data">12 grudnia 2026</p>
       <h3 class="now-tytul">Pastorałka w Pruszkowie</h3>
@@ -1138,6 +1138,9 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   align-items:center;margin:0 0 clamp(36px,4vw,56px)}
 .now-wpis:last-child{margin-bottom:0}
 .now-foto{position:relative;border-radius:3px;overflow:hidden;background:#EDEDED;line-height:0}
+.now-lupa{border-radius:3px;background:#EDEDED}
+.now-lupa::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
+.now-lupa:hover::after,.now-lupa:focus-visible::after{background:rgba(0,0,0,.14)}
 .now-foto img{width:100%;height:auto;display:block}
 .now-data{font-family:'Syne',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.2em;
   text-transform:uppercase;color:var(--roz);margin:0 0 10px}
