@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{meta_tytul}}</title>
 <meta name="description" content="{{meta_opis}}">
-<meta name="theme-color" content="#EDE4D3">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="64x64" href="cd5e02255e.png">
 <link rel="apple-touch-icon" sizes="180x180" href="1922339f3a.png">
@@ -35,12 +35,12 @@
 :root{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 img{max-width:100%;height:auto}
-:root{--roz:#E8175D;--por:#F5A623;--blad:#A8C8D0;--krem:#EDE4D3;--dark:#0F0F0F;--mid:#777;--fiolet:#7B3F98;--kura-logo:url(a72d95bbba.png);}
+:root{--roz:#E8175D;--por:#F5A623;--blad:#0E8C8C;--krem:#FFFFFF;--dark:#0F0F0F;--mid:#777;--fiolet:#7B3F98;--kura-logo:url(a72d95bbba.png);}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--krem);color:var(--dark);overflow-x:hidden}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(237,228,211,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,23,93,.15);}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,23,93,.15);}
 .logo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;letter-spacing:.08em;color:var(--dark);text-decoration:none;}
 .logo em{font-style:normal;color:var(--roz)}
 .logo{display:inline-flex;align-items:center}
@@ -84,9 +84,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
    zdjecia (object-position w vw), wiec dziala przy kazdej proporcji monitora. */
 @media(min-width:769px){
   .hero{position:relative;display:block;height:100vh;min-height:max(620px, calc(50.8vw + 68px));
-    padding-top:68px;background:#15110E;overflow:hidden}
+    padding-top:68px;background:#121212;overflow:hidden}
   .hero-photo{position:absolute;left:0;right:0;top:68px;bottom:0;padding:0;min-height:0;
-    display:block;background:#15110E}
+    display:block;background:#121212}
   .hero-photo img{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% -9.4vw}
   .hero-photo::before{z-index:1;background:linear-gradient(to bottom,
     rgba(21,17,14,0) 0%, rgba(21,17,14,0) 64%, rgba(21,17,14,.46) 79%, rgba(21,17,14,.86) 100%)}
@@ -94,9 +94,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px;
     padding:0 clamp(32px,4.4vw,76px) clamp(24px,2.3vw,40px)}
   .hero-kura-bg,.hero-kura-accent{display:none}
-  .hero-tag{grid-column:1;grid-row:1;margin-bottom:9px;color:#F6B8CC}
-  .hero-tag::before{background:#F6B8CC}
-  .hero-title{grid-column:1;grid-row:2;color:#FBF6EE;font-size:clamp(52px,5.9vw,108px);
+  .hero-tag{grid-column:1;grid-row:1;margin-bottom:9px;color:#FF5C8A}
+  .hero-tag::before{background:#FF5C8A}
+  .hero-title{grid-column:1;grid-row:2;color:#FFFFFF;font-size:clamp(52px,5.9vw,108px);
     line-height:.95;letter-spacing:-.022em;text-shadow:0 2px 30px rgba(0,0,0,.28)}
   .hero-title em{display:inline;color:#FF7EA5}
   .hero-cta{grid-column:2;grid-row:1 / span 2;margin-top:0;display:flex;flex-direction:column;
@@ -151,7 +151,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 /* DYRYGENTKA — PRZEBUDOWANA NA MOBILE */
 .dyr-wrap{background:#fff}
 .dyr-grid{display:grid;grid-template-columns:420px 1fr;min-height:560px;align-items:stretch}
-.dyr-foto{position:relative;overflow:hidden;background:#f0ebe1;min-height:400px}
+.dyr-foto{position:relative;overflow:hidden;background:#EDEDED;min-height:400px}
 .dyr-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .dyr-tekst{padding:72px 64px;display:flex;flex-direction:column;justify-content:center;}
 .dyr-tagi{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
@@ -239,19 +239,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .rep-wrap{background:var(--krem);padding:62px 64px}
 .rep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid rgba(0,0,0,.1);border-left:1px solid rgba(0,0,0,.1)}
 .rep-item{padding:34px 30px 38px;border-right:1px solid rgba(0,0,0,.1);border-bottom:1px solid rgba(0,0,0,.1);transition:background .2s;position:relative;overflow:hidden}
-.rep-item:hover{background:#e5dcc9}
+.rep-item:hover{background:#F2F2F2}
 .rep-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--roz);transition:width .35s}
 .rep-item:hover::after{width:100%}
 .rep-nr{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;line-height:1;
-  color:var(--roz);opacity:.28;margin-bottom:14px;letter-spacing:-.02em}
-.rep-item:hover .rep-nr{opacity:.6;transition:opacity .3s}
+  color:var(--roz);opacity:1;margin-bottom:14px;letter-spacing:-.02em}
+.rep-item:hover .rep-nr{opacity:1;transition:opacity .3s}
 .rep-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px}
 .rep-desc{font-size:13px;color:var(--mid);line-height:1.7}
 
 /* AKTUALNOŚCI */
-.aktual-wrap{background:var(--blad);padding:100px 64px}
-.aktual-inner{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-.aktual-plakat img{width:260px;box-shadow:8px 8px 0 var(--roz)}
+.aktual-wrap{background:#F2F2F2;padding:100px 64px}
+.aktual-inner{display:grid;grid-template-columns:minmax(240px,.85fr) 2fr;gap:72px;align-items:start;max-width:var(--kontener);margin:0 auto}
+.aktual-naglowek{position:sticky;top:96px}
+.aktual-batuta{font-size:12px;color:var(--mid);margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}
 .aktual-date{display:inline-block;background:var(--roz);color:#fff;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;margin-bottom:16px}
 .aktual-miejsce{font-size:14px;color:var(--dark);line-height:1.9}
 .aktual-sep{border:none;border-top:1px solid rgba(0,0,0,.1);margin:10px 0}
@@ -387,8 +388,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 
   /* AKTUALNOŚCI mobile */
   .aktual-wrap{padding:52px 24px}
-  .aktual-inner{grid-template-columns:1fr;gap:32px}
-  .aktual-plakat img{width:100%;max-width:280px}
+  .aktual-inner{grid-template-columns:1fr;gap:28px}
+  .aktual-naglowek{position:static}
 
   /* ENGLISH mobile */
   .en-wrap{padding:56px 24px}
@@ -693,7 +694,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 .kura-jajo,.kura.bez-foto .kura-jajo{position:absolute;left:50%;bottom:calc(var(--nogi) - 3px);width:var(--pw);height:var(--ph);
   margin-left:calc(var(--pw) / -2);z-index:3;overflow:hidden;isolation:isolate;
   border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
-  background:color-mix(in srgb,var(--kolor) 18%,#fbf8f2);
+  background:#FFFFFF;
   box-shadow:0 10px 22px -16px color-mix(in srgb,var(--kolor) 80%,#000)}
 .kura-jajo::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--kolor) 45%,transparent);transition:box-shadow .3s}
@@ -1088,7 +1089,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 .now-wpis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);
   align-items:center;margin:0 0 clamp(36px,4vw,56px)}
 .now-wpis:last-child{margin-bottom:0}
-.now-foto{position:relative;border-radius:3px;overflow:hidden;background:#f0ebe1;line-height:0}
+.now-foto{position:relative;border-radius:3px;overflow:hidden;background:#EDEDED;line-height:0}
 .now-foto img{width:100%;height:auto;display:block}
 .now-data{font-family:'Syne',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.2em;
   text-transform:uppercase;color:var(--roz);margin:0 0 10px}
@@ -1128,13 +1129,13 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 <!-- AKTUALNOŚCI -->
 <section class="aktual-wrap" id="aktualnosci">
   <div class="aktual-inner">
-    <div class="aktual-plakat"><img loading="lazy" decoding="async" width="707" height="1000" src="{{foto_plakat}}" alt="Chór KUR on Tour — plakat trasy ogrodowej"></div>
-    <div>
+    <div class="aktual-naglowek">
       <p class="eyebrow">Gdzie występujemy</p>
       <h2 class="h2">Kalendarz<br><em>koncertów</em></h2>
+      <p class="aktual-batuta">Pod batutą Aleksandry Kopp</p>
+    </div>
+    <div class="aktual-lista">
 {{KONCERTY}}
-      <hr class="aktual-sep" style="margin-top:18px">
-      <p style="font-size:12px;color:var(--mid);margin-top:4px">Pod batutą Aleksandry Kopp</p>
     </div>
   </div>
 </section>
