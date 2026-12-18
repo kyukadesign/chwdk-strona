@@ -5,6 +5,12 @@
 
 # przewodnik dla edytujących nie musi być publicznie dostępny
 [[redirects]]
+  from = "/DO-UZUPELNIENIA.md"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/JAK-EDYTOWAC.md"
   to = "/"
   status = 301

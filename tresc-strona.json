@@ -1,16 +1,18 @@
 {
   "meta_tytul": "ChWDK — Chór Wydartych Domom Kur",
   "meta_opis": "Kobiecy chór z Brwinowa na Mazowszu, śpiewający od 2013 roku. Od muzyki ludowej i piosenki warszawskiej po musical, kolędy i muzykę współczesną.",
-  "hero_tag": "Kobiecy chór z Mazowsza &nbsp;·&nbsp; od 2013",
+  "hero_tag": "Kobiecy chór z Brwinowa",
   "hero_tytul": "Chór Wydartych <em>Domom Kur</em>",
-  "hero_btn1": "Posłuchaj nas",
-  "hero_btn2": "Napisz do nas",
+  "hero_btn1": "Zaproś chór",
+  "hero_btn2": "Posłuchaj nas",
   "manifest_eyebrow": "Kim jesteśmy",
   "manifest_tytul": "Kobiety, które wydarły czas<br> dla&nbsp;<em>muzyki</em>",
-  "manifest_meta": "Śpiewamy od 2013 · próby w każdy poniedziałek · Brwinów",
+  "manifest_meta": "Śpiewamy od 2013 · próby w poniedziałki o 19.00 · Pałacyk Okej w Brwinowie",
   "cytat": "„Chcemy śpiewać<br>w nowych miejscach”.",
-  "cytat_podpis": "ChWDK · Brwinów · od 2013",
+  "cytat_podpis": "Macie scenę, ogród albo salę? Zaproście nas.",
   "stopka_copy": "© <span id=\"rok\">2026",
   "foto_hero": "hero-zespol.jpg",
-  "foto_scena": "5ede44abce.jpg"
+  "foto_scena": "5ede44abce.jpg",
+  "hero_opis": "Góralskie pieśni, warszawskie piosenki, kolędy i muzyka współczesna. Śpiewamy od 2013 roku i nie zamierzamy przestać.",
+  "manifest_txt": "Jest nas dwadzieścia kilka: soprany, mezzosoprany i alty. Na co dzień robimy zupełnie różne rzeczy, a w poniedziałki spotykamy się na próbie w Brwinowie."
 }

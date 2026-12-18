@@ -75,6 +75,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .hero-title em{font-style:italic;color:var(--roz);display:block;}
 .hero-divider{display:block;width:40px;height:1px;background:var(--roz);margin:20px 0;}
 .hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,1.6vw,19px);font-weight:300;font-style:italic;color:var(--mid);margin-bottom:36px;letter-spacing:.04em;}
+.hero-opis{font-size:17px;line-height:1.75;color:var(--szary);max-width:46ch;margin-top:22px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
 .btn-fill{display:inline-block;background:var(--roz-tekst);color:#fff;text-decoration:none;padding:13px 32px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--roz-tekst);transition:background .2s,color .2s;}
 .btn-fill:hover{background:transparent;color:var(--roz)}
@@ -103,11 +104,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px;
     padding:0 clamp(32px,4.4vw,76px) clamp(24px,2.3vw,40px)}
   .hero-kura-bg,.hero-kura-accent{display:none}
-  .hero-tag{grid-column:1;grid-row:1;margin-bottom:9px;color:#FF5C8A}
+  .hero-tag{grid-column:1;grid-row:1;margin-bottom:9px;color:#FF5C8A;text-shadow:0 1px 14px rgba(0,0,0,.6)}
   .hero-tag::before{background:#FF5C8A}
   .hero-title{grid-column:1;grid-row:2;color:#FFFFFF;font-size:clamp(52px,5.9vw,108px);
     line-height:.95;letter-spacing:-.022em;text-shadow:0 2px 30px rgba(0,0,0,.28)}
   .hero-title em{display:inline;color:#FF7EA5}
+  .hero-opis{grid-column:1;grid-row:3;margin-top:12px;max-width:54ch;font-size:16px;
+    color:rgba(255,255,255,.93);text-shadow:0 1px 16px rgba(0,0,0,.55)}
   .hero-cta{grid-column:2;grid-row:1 / span 2;margin-top:0;display:flex;flex-direction:column;
     align-items:stretch;gap:10px;padding-bottom:6px}
   .hero-cta a{text-align:center;min-width:196px}
@@ -185,7 +188,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .scene-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.72) 0%,rgba(10,10,10,0) 60%);display:flex;align-items:center;padding:0 72px;}
 .scene-txt::before{content:'';display:block;width:28px;height:1px;background:var(--roz);margin-bottom:18px;}
 .scene-txt blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.2vw,44px);font-weight:300;font-style:italic;color:#fff;line-height:1.25;margin-bottom:12px;}
-.scene-txt cite{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);font-style:normal;}
+.scene-zacheta{font-size:16px;line-height:1.7;color:rgba(255,255,255,.92);max-width:36ch;margin-top:18px}
+.scene-btn{margin-top:22px}
 
 /* REPORTAŻ */
 .rep-player-wrap{background:var(--dark)}
@@ -306,11 +310,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
   color:var(--szary-ciemne);transition:all .2s}
 .cel-opcja input:checked+span{background:var(--roz-tekst);border-color:var(--roz-tekst);color:#fff}
 .cel-opcja input:focus-visible+span{outline:2px solid var(--dark);outline-offset:2px}
-.cel-info{font-size:12.5px;line-height:1.65;color:var(--mid);margin:-8px 0 22px;padding-left:12px;border-left:2px solid var(--por)}
+.cel-info{font-size:13px;line-height:1.7;color:var(--szary-ciemne);margin:-8px 0 22px;padding-left:12px;border-left:2px solid var(--por)}
 form[data-cel="zapraszam"] .tylko-dolaczenie{display:none}
 form[data-cel="dolaczam"] .tylko-zaproszenie{display:none}
 .btn-wyslij{width:100%;margin-top:6px;background:var(--roz-tekst);color:#fff;border:none;padding:14px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .btn-wyslij:hover{background:#c0103d}
+.form-blad{color:#FF8FA8;font-size:13.5px;line-height:1.6;margin:14px 0 2px}
 .form-success{display:none;text-align:center;padding:40px 20px}
 .form-success-i{font-size:44px;margin-bottom:14px}
 .form-success-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:#fff;margin-bottom:6px}
@@ -445,12 +450,12 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <div class="hero-panel">
     <img loading="lazy" decoding="async" width="600" height="544" class="hero-kura-bg" src="a72d95bbba.png" alt="">
     <img fetchpriority="high" decoding="async" width="600" height="544" class="hero-kura-accent" src="a72d95bbba.png" alt="Logo ChWDK">
-    <p class="hero-tag">Kobiecy chór z Mazowsza &nbsp;·&nbsp; od 2013</p>
+    <p class="hero-tag">Kobiecy chór z Brwinowa</p>
     <h1 class="hero-title">Chór Wydartych <em>Domom Kur</em></h1>
-    
+    <p class="hero-opis">Góralskie pieśni, warszawskie piosenki, kolędy i muzyka współczesna. Śpiewamy od 2013 roku i nie zamierzamy przestać.</p>
     <div class="hero-cta">
-      <a href="#reportaz" class="btn-fill">Posłuchaj nas</a>
-      <a href="#kontakt" class="btn-out">Napisz do nas</a>
+      <a href="#kontakt" class="btn-fill">Zaproś chór</a>
+      <a href="#reportaz" class="btn-out">Posłuchaj nas</a>
     </div>
   </div>
   <div class="hero-photo">
@@ -462,8 +467,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 <section class="manifest">
   <p class="eyebrow">Kim jesteśmy</p>
   <h2 class="h2 manifest-h">Kobiety, które wydarły czas<br> dla&nbsp;<em>muzyki</em></h2>
-  <!-- <p class="manifest-txt">Jest nas dwadzieścia kilka &mdash; soprany, mezzosoprany, alty. Na co dzień robimy zupełnie różne rzeczy &mdash; razem tworzymy Chór Wydartych Domom Kur.</p> -->
-  <p class="manifest-meta">Śpiewamy od 2013 · próby w każdy poniedziałek · Brwinów</p>
+  <p class="manifest-txt">Jest nas dwadzieścia kilka: soprany, mezzosoprany i alty. Na co dzień robimy zupełnie różne rzeczy, a w poniedziałki spotykamy się na próbie w Brwinowie.</p>
+  <p class="manifest-meta">Śpiewamy od 2013 · próby w poniedziałki o 19.00 · Pałacyk Okej w Brwinowie</p>
 </section>
 
 <!-- KURNIK -->
@@ -474,7 +479,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div class="grz-naglowek">
       <p class="eyebrow">To właśnie my</p>
       <h2 class="h2">Poznaj <em>kurnik</em></h2>
-      <p class="grz-lead">Kobiety, które kochają śpiewać! Nasze grzędy pomieszczą więcej Kurek! Może dołączysz?</p>
+      <p class="grz-lead">Kochamy śpiewać, a na grzędzie jest jeszcze miejsce. Może dołączysz?</p>
     </div>
     <div class="grz-szef-slot" id="grz-szef-slot"></div>
   </div>
@@ -983,16 +988,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
       <h2 class="h2">Aleksandra<br><em>Kopp</em></h2>
       <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--szary);margin-bottom:28px;font-weight:300">Chórmistrzyni · Dyrygentka · Trenerka wokalna</p>
       <div style="width:40px;height:1px;background:var(--roz);margin-bottom:28px"></div>
-      <div class="body-txt" style="max-width:520px">
-        <p>Aleksandra Kopp to jedna z najbardziej wszechstronnych postaci polskiej sceny chóralnej. Wieloletnia dyrygentka i kierowniczka chóru w Państwowym Zespole Ludowym Pieśni i Tańca <strong style="color:var(--dark);font-weight:500">„Mazowsze”</strong>.</p>
-        <p>To właśnie ona przygotowała wokalnie <strong style="color:var(--dark);font-weight:500">Joannę Kulig</strong> do roli w filmie Pawła Pawlikowskiego <em>„Zimna wojna”</em> — w tym do kultowego wykonania <em>„Dwóch serduszek”</em>, które obiegło cały świat.</p>
-        <p>Ambasadorka Stalowej Woli, trenerka wokalna z bogatym dorobkiem. Pierwsza dyrygentka ChWDK — od lutego 2026 roku ponownie stoi za pulpitem chóru.</p>
-      </div>
-      <div class="dyr-tagi">
-        <span class="dyr-tag">Pierwsza dyrygentka ChWDK</span>
-        <span class="dyr-tag">Zespół Mazowsze</span>
-        <span class="dyr-tag">Zimna wojna</span>
-        <span class="dyr-tag">Trener wokalny</span>
+      <div class="body-txt" style="max-width:520px"><p>Chórmistrzyni, dyrygentka i trenerka wokalna. Przez wiele lat prowadziła chór Państwowego Zespołu Ludowego Pieśni i Tańca <strong style="color:var(--dark);font-weight:500">„Mazowsze”</strong>.</p><p>To ona przygotowała wokalnie <strong style="color:var(--dark);font-weight:500">Joannę Kulig</strong> do roli w <em>„Zimnej wojnie”</em> Pawła Pawlikowskiego, także do <em>„Dwóch serduszek”</em>.</p><p>Była naszą pierwszą dyrygentką, a od lutego 2026 roku znów stoi za pulpitem. Jest ambasadorką Stalowej Woli.</p>
       </div>
     </div>
   </div>
@@ -1003,7 +999,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <div class="pos-naglowek">
     <p class="eyebrow">Posłuchaj nas</p>
     <h2 class="h2">Jak <em>brzmimy</em></h2>
-    <p class="pos-lead">Nagrania z Otwartych Ogrodów 2026 — Milanówek i Podkowa Leśna. Pieśni z gór, a cappella i z akompaniamentem.</p>
+    <p class="pos-lead">Pieśni z gór, a cappella i z akompaniamentem. Nagrałyśmy je na Otwartych Ogrodach 2026 w Milanówku i Podkowie Leśnej.</p>
   </div>
 
   <figure class="pos-glowny">
@@ -1126,11 +1122,11 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <h2 class="h2">Co u <em>nas</em></h2>
   </div>
   <article class="now-wpis now-pion">
-    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="hgRoMK2JmJQ" aria-label="Odtwórz zapowiedź: Wieczór kolęd w bibliotece"><img src="https://i.ytimg.com/vi/hgRoMK2JmJQ/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;https://i.ytimg.com/vi/hgRoMK2JmJQ/hqdefault.jpg&quot;"><span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="hgRoMK2JmJQ" aria-label="Odtwórz zapowiedź: Kolędy w bibliotece"><img src="https://i.ytimg.com/vi/hgRoMK2JmJQ/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;https://i.ytimg.com/vi/hgRoMK2JmJQ/hqdefault.jpg&quot;"><span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
     <div class="now-txt">
-      <p class="now-data">21 grudnia 2026, godz. 19.00</p>
-      <h3 class="now-tytul">Wieczór kolęd w bibliotece</h3>
-      <div class="body-txt"><p>Zapraszamy na wieczór kolęd w Bibliotece Publicznej w Brwinowie. Zaśpiewamy to, co ćwiczyłyśmy przez całą jesień — i posłuchamy, jak brzmi to w Waszym towarzystwie.</p><p>Próba otwarta, wstęp wolny. Przyjdźcie pośpiewać z nami.</p></div>
+      <p class="now-data">poniedziałek, 21 grudnia 2026, godz. 19.00</p>
+      <h3 class="now-tytul">Kolędy w bibliotece</h3>
+      <div class="body-txt"><p>Zapraszamy na otwartą próbę kolęd. Zaśpiewamy to, co ćwiczyłyśmy przez całą jesień, a Wy możecie śpiewać z nami.</p><p>Biblioteka Publiczna w Brwinowie. Wstęp wolny.</p></div>
     </div>
   </article>
   <article class="now-wpis">
@@ -1199,13 +1195,13 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     </div>
     <div class="aktual-lista">
       <div class="aktual-date">Najbliższe</div>
-      <div class="aktual-miejsce" data-data="2026-12-21"><strong>21.12.2026</strong> · Brwinów, Biblioteka Publiczna — próba otwarta, godz. 19.00</div>
+      <div class="aktual-miejsce" data-data="2026-12-21"><strong>21.12.2026</strong> · poniedziałek · Brwinów, Biblioteka Publiczna — Kolędy w bibliotece, otwarta próba, godz. 19.00, wstęp wolny</div>
       <hr class="aktual-sep">
-      <div class="aktual-miejsce" data-data="2027-01-16"><strong>16.01.2027</strong> · Brwinów, Miejska Hala Sportowa — koncert kolęd, występ przed Pospieszalskimi</div>
+      <div class="aktual-miejsce" data-data="2027-01-16"><strong>16.01.2027</strong> · sobota · Brwinów, Miejska Hala Sportowa — śpiewamy kolędy przed koncertem Pospieszalskich</div>
       <hr class="aktual-sep">
-      <div class="aktual-miejsce" data-data="2027-01-24"><strong>24.01.2027</strong> · Podkowa Leśna, Pałacyk — koncert kolęd i pastorałek, godz. 12.30–13.30</div>
+      <div class="aktual-miejsce" data-data="2027-01-24"><strong>24.01.2027</strong> · niedziela, godz. 12.30–13.30 · Podkowa Leśna, Pałacyk — koncert kolęd i pastorałek</div>
       <hr class="aktual-sep">
-      <div class="aktual-miejsce"><strong>wiosna 2027</strong> · Podkowa Leśna, udział w spektaklu „Posłuchajcie ludzie mojej opowieści”</div>
+      <div class="aktual-miejsce"><strong>wiosna 2027</strong> · data wkrótce · Podkowa Leśna — spektakl „Posłuchajcie ludzie mojej opowieści”</div>
       <hr class="aktual-sep">
       <div class="aktual-date">Za nami</div>
       <div class="aktual-miejsce" data-data="2026-12-12"><strong>12.12.2026</strong> · Pruszków, XXVII Przegląd Kolęd i Pastorałek „Śpiewajmy i grajmy Mu”</div>
@@ -1224,7 +1220,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <div class="scene-overlay">
     <div class="scene-txt">
       <blockquote>„Chcemy śpiewać<br>w nowych miejscach”.</blockquote>
-      <cite>ChWDK · Brwinów · od 2013</cite>
+      <p class="scene-zacheta">Macie scenę, ogród albo salę? Zaproście nas.</p>
+      <a href="#kontakt" class="btn-fill scene-btn">Zaproś chór</a>
     </div>
   </div>
 </div>
@@ -1234,10 +1231,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <div class="onas-tekst">
     <p class="eyebrow">Historia</p>
     <h2 class="h2">Skąd<br><em>przyszłyśmy</em></h2>
-    <div class="body-txt">
-      <p>Chór Wydartych Domom Kur powstał w 2013 roku z inicjatywy Anny Sobczak, ówczesnej dyrektorki Ośrodka Kultury „Okej” w Brwinowie. Autorką nazwy jest współzałożycielka Anna Żaczek-Siwczuk. Chór skupia kobiety, które na co dzień nie zajmują się muzyką zawodowo — śpiewają z czystej miłości do sztuki.</p>
-      <p>Przez ponad 10 lat koncertowałyśmy lokalnie, w kraju i za granicą, zdobywałyśmy nagrody, dotarłyśmy do Wilna i na Warszawską Jesień. W 2024 roku wzięłyśmy udział w akcji „Depresja? Nie!” i spektaklu „Pieśni codzienności — nigunim”.</p>
-      <p>Próby w każdy poniedziałek · OKej Brwinów.</p>
+    <div class="body-txt"><p>Zaczęło się w 2013 roku w Ośrodku Kultury „Okej” w Brwinowie. Od tamtej pory śpiewałyśmy w okolicy, w kraju i w Wilnie, a w 2024 roku na Warszawskiej Jesieni.</p>
     </div>
   </div>
   <div class="onas-zdjecie"><img loading="lazy" decoding="async" width="1000" height="750" src="95d68cfd43.jpg" alt="Chór ChWDK"></div>
@@ -1256,7 +1250,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px;letter-spacing:.06em">2013</div>
       <div style="width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Założenie chóru</p><p style="font-size:13px;color:#555;line-height:1.7">Założycielką chóru jest <strong style="color:#fff">Anna Sobczak</strong>, ówczesna dyrektorka Ośrodka Kultury „Okej” w Brwinowie. Nazwę „Chór Wydartych Domom Kur” wymyśliła współzałożycielka <strong style="color:#fff">Anna Żaczek-Siwczuk</strong>. Pierwszą dyrygentką zostaje Aleksandra Kopp związana wówczas z Zespołem „Mazowsze”.</p></div>
+      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Założenie chóru</p><p style="font-size:13px;color:#555;line-height:1.7">Założycielką chóru jest <strong style="color:#fff">Anna Sobczak</strong>, ówczesna dyrektorka Ośrodka Kultury „Okej” w Brwinowie. Nazwę „Chór Wydartych Domom Kur” wymyśliła współzałożycielka <strong style="color:#fff">Anna Żaczek-Siwczuk</strong>. Pierwszą dyrygentką zostaje Aleksandra Kopp, związana wówczas z Zespołem „Mazowsze”.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
@@ -1268,7 +1262,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px"></div>
       <div style="width:10px;height:10px;border-radius:50%;background:#1f1f1f;border:1px solid #2a2a2a;margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Michał Haber</p><p style="font-size:13px;color:#555;line-height:1.7">Wieloletni śpiewak i tancerz PZPiT Mazowsze, kierownik chórów w Brwinowie i Warszawie, przejmuje prowadzenie.</p></div>
+      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Michał Haber</p><p style="font-size:13px;color:#555;line-height:1.7">Wieloletni śpiewak i tancerz Państwowego Zespołu Ludowego Pieśni i Tańca „Mazowsze”, kierownik chórów w Brwinowie i Warszawie, przejmuje prowadzenie.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
@@ -1292,7 +1286,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div style="display:flex;gap:0;align-items:flex-start">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:2px;letter-spacing:.06em">2026</div>
       <div style="width:14px;height:14px;border-radius:50%;background:var(--roz);margin-top:2px;margin-right:22px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px rgba(232,23,93,.2)"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Aleksandra Kopp wraca</p><p style="font-size:13px;color:#555;line-height:1.7">Aleksandra Kopp ponownie staje za pulpitem. ChWDK śpiewa dalej z tym samym sercem i coraz większymi ambicjami.</p></div>
+      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Aleksandra Kopp wraca</p><p style="font-size:13px;color:#555;line-height:1.7">Aleksandra Kopp znów staje za pulpitem. Śpiewamy dalej.</p></div>
     </div>
 
     
@@ -1466,12 +1460,12 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <p class="eyebrow">Repertuar</p>
   <h2 class="h2">Co śpiewamy</h2>
   <div class="rep-grid">
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Muzyka ludowa</div><div class="rep-desc">Pieśni z polskiej tradycji — od regionów po muzykę słowiańską. Brzmiące współcześnie, głęboko osadzone.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Piosenki warszawskie</div><div class="rep-desc">Klimat przedwojennej Warszawy, tęsknota i serce. Repertuar bliski Mazowszu.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Musical i film</div><div class="rep-desc">Wielkie melodie w chóralnych aranżacjach — repertuar, który publiczność pamięta.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Kolędy i pastorałki</div><div class="rep-desc">Wielokrotnie nagradzany repertuar świąteczny — od tradycyjnych po rzadziej śpiewane perełki.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Muzyka współczesna</div><div class="rep-desc">Spektakl na Warszawskiej Jesieni. Jesteśmy otwarte na nowe języki muzyczne.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Pieśni patriotyczne</div><div class="rep-desc">Śpiewane z należytą powagą jako część polskiego dziedzictwa, stosownie do okazji.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Muzyka ludowa</div><div class="rep-desc">Pieśni z różnych stron Polski i muzyka słowiańska. Po góralsku też, na przykład „Idzie dysc”.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Piosenki warszawskie</div><div class="rep-desc">Przedwojenna Warszawa: trochę tęsknoty, dużo serca.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Musical i film</div><div class="rep-desc">Znane melodie w chóralnych aranżacjach.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Kolędy i pastorałki</div><div class="rep-desc">Od tych, które zna każdy, po takie, które rzadko się słyszy.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Muzyka współczesna</div><div class="rep-desc">W 2024 roku śpiewałyśmy na Warszawskiej Jesieni. Lubimy próbować nowych rzeczy.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Pieśni patriotyczne</div><div class="rep-desc">Śpiewamy je z powagą, kiedy wymaga tego okazja.</div></div>
   </div>
 </section>
 
@@ -1481,10 +1475,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div>
       <p class="eyebrow">For international partners</p>
       <h2 class="h2">ChWDK in <em>English</em></h2>
-      <div class="body-txt">
-        <p>The <strong style="color:var(--dark);font-weight:500">Chór Wydartych Domom Kur</strong> was founded in 2013 in Brwinów, near Warsaw. Our name translates as <em>“A Choir of AWOL Birds (A.C.A.B.)”</em> — women who are not professional musicians, but who sing out of pure love for music.</p>
-        <p>Over more than a decade, we have won awards at national and international competitions, performed in <strong style="color:var(--dark);font-weight:500">Vilnius</strong> (2020) and taken part in the prestigious <strong style="color:var(--dark);font-weight:500">Warsaw Autumn</strong> contemporary music festival (2024).</p>
-        <p>The choir was founded by <strong style="color:var(--dark);font-weight:500">Anna Sobczak</strong>, at the time director of the Brwinów Culture Centre. We are currently led by <strong style="color:var(--dark);font-weight:500">Aleksandra Kopp</strong> — former conductor at the State Folk Song and Dance Ensemble “Mazowsze” and the vocal coach who prepared Joanna Kulig for her acclaimed performance in Paweł Pawlikowski’s film <em>Cold War</em>.</p>
+      <div class="body-txt"><p>The <strong style="color:var(--dark);font-weight:500">Chór Wydartych Domom Kur</strong> was founded in 2013 in Brwinów, near Warsaw. The name plays on <em>kura domowa</em>, Polish for “housewife” and, word for word, “house hen”. We are the hens who got away.</p><p>None of us is a professional musician. We sing because we love it. We have won awards at choral competitions, performed in <strong style="color:var(--dark);font-weight:500">Vilnius</strong> (2020) and taken part in the <strong style="color:var(--dark);font-weight:500">Warsaw Autumn</strong> contemporary music festival (2024).</p><p>The choir was founded by <strong style="color:var(--dark);font-weight:500">Anna Sobczak</strong>, at the time director of the Brwinów Culture Centre. We are currently led by <strong style="color:var(--dark);font-weight:500">Aleksandra Kopp</strong> — former conductor at the State Folk Song and Dance Ensemble “Mazowsze” and the vocal coach who prepared Joanna Kulig for her acclaimed performance in Paweł Pawlikowski’s film <em>Cold War</em>.</p>
       </div>
     </div>
     <div>
@@ -1509,7 +1500,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div class="form-info">
       <p class="eyebrow" style="color:var(--por)">Zaproś nas</p>
       <h2 class="h2">Zaproszenia<br>i <em>współpraca</em></h2>
-      <p class="form-opis">Chętnie śpiewamy na festiwalach, w ogrodach, kościołach i wszędzie tam, gdzie brzmi muzyka.</p>
+      <p class="form-opis">Śpiewamy na festiwalach, w ogrodach, kościołach i na miejskich scenach. Napiszcie, gdzie i kiedy, a my podpowiemy repertuar.</p>
       <div class="form-lista">
         <div class="form-punkt"><div class="form-punkt-t"><strong>Festiwale chóralne</strong>Konkursy i przeglądy w Polsce i za granicą</div></div>
         <div class="form-punkt"><div class="form-punkt-t"><strong>Koncerty kameralne</strong>Salony, ogrody, wille — intymny repertuar</div></div>
@@ -1531,7 +1522,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
             <label class="cel-opcja"><input type="radio" name="cel" value="Zapraszam chór" checked><span>Zapraszam chór</span></label>
             <label class="cel-opcja"><input type="radio" name="cel" value="Chcę śpiewać"><span>Chcę śpiewać z wami</span></label>
           </fieldset>
-          <p class="cel-info tylko-dolaczenie">Próby w każdy poniedziałek w OKej Brwinów. Nie trzeba znać nut ani mieć doświadczenia — wystarczy słuch i chęć śpiewania.</p>
+          <p class="cel-info tylko-dolaczenie">Próby mamy w każdy poniedziałek o 19.00 w Pałacyku Okej w Brwinowie. Nie trzeba znać nut ani mieć doświadczenia. Wystarczy słuch i chęć śpiewania.</p>
           <div class="pole-row">
             <div class="pole"><label for="f-imie">Imię i nazwisko *</label><input id="f-imie" type="text" autocomplete="name" name="imie" placeholder="Anna Kowalska" required></div>
             <div class="pole tylko-zaproszenie"><label for="f-org">Organizacja</label><input id="f-org" type="text" autocomplete="organization" name="org" placeholder="Festiwal / chór"></div>
@@ -1570,8 +1561,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
         </form>
         <div class="form-success" id="fs">
           <div class="form-success-i">🐓</div>
-          <div class="form-success-t">Dziękujemy za wiadomość!</div>
-          <div class="form-success-s">Odezwiemy się tak szybko, jak to możliwe.</div>
+          <div class="form-success-t">Dziękujemy!</div>
+          <div class="form-success-s">Odpiszemy, gdy tylko oderwiemy się od śpiewania.</div>
         </div>
       </div>
     </div>
@@ -1632,6 +1623,15 @@ document.addEventListener('keydown',e=>{
   odswiez();
 })();
 
+function blad(form,btn){
+  // tresc wpisana w pola zostaje; komunikat pojawia sie nad przyciskiem
+  let k=form.querySelector('.form-blad');
+  if(!k){ k=document.createElement('p'); k.className='form-blad'; k.setAttribute('role','alert');
+          btn.parentNode.insertBefore(k,btn); }
+  k.textContent='Nie udało się wysłać wiadomości. Spróbuj jeszcze raz za chwilę.';
+  btn.textContent=form.querySelector('[value="Chcę śpiewać"]').checked?'Wyślij zgłoszenie':'Wyślij zaproszenie';
+  btn.disabled=false;
+}
 async function handleSubmit(e){
   e.preventDefault();
   const form=e.target, btn=form.querySelector('.btn-wyslij');
@@ -1641,8 +1641,8 @@ async function handleSubmit(e){
     const res=await fetch('/',{method:'POST',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dane});
     if(res.ok){form.style.display='none';document.getElementById('fs').style.display='block';}
-    else{btn.textContent='Błąd — spróbuj ponownie';btn.disabled=false;}
-  }catch{btn.textContent='Błąd — spróbuj ponownie';btn.disabled=false;}
+    else{blad(form,btn);}
+  }catch{blad(form,btn);}
 }
 </script>
 <script>document.getElementById("rok").textContent=new Date().getFullYear();</script>

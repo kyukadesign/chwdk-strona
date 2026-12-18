@@ -12,12 +12,11 @@ to miejsce zostaje bez zmian albo pominięte. Nic nie jest zgadywane.
 ## Treść i dane
 
 - Adres e-mail i osoba do kontaktu, ewentualnie telefon.
-- Godzina i adres prób, przebieg pierwszego spotkania.
+- Dokładny adres Pałacyku Okej (ulica i numer) oraz przebieg pierwszego spotkania.
 - Godzina koncertu 16 stycznia 2027 i co dokładnie znaczy „występ przed Pospieszalskimi".
 - Dokładna data spektaklu wiosną 2027 w Podkowie Leśnej (bez niej pozycja zostaje na końcu najbliższych także po terminie).
 - Lata pracy Michała Habera i Artura Małeckiego.
 - Nazwa akcji z 2024 roku: „Depresja? Nie!" czy „Muzyka — wsparcie osób w depresji".
-- Pisownia ośrodka: „Okej" czy „OKej".
 - Lista nagród, w tym międzynarodowych, o których mówi wersja angielska.
 - Informacje dla organizatorów: liczba śpiewaczek, długość występu, nagłośnienie, dojazd, warunki.
 

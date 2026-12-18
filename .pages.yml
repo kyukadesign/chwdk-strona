@@ -173,14 +173,16 @@ content:
       - { name: meta_opis, label: Opis strony (Google), type: text }
       - { name: hero_tag, label: Napis nad tytułem, type: string }
       - { name: hero_tytul, label: Tytuł główny, type: string }
-      - { name: hero_btn1, label: Przycisk 1, type: string }
-      - { name: hero_btn2, label: Przycisk 2, type: string }
+      - { name: hero_opis, label: Zdanie pod tytułem, type: text }
+      - { name: hero_btn1, label: "Przycisk 1 (prowadzi do formularza)", type: string }
+      - { name: hero_btn2, label: "Przycisk 2 (prowadzi do nagrań)", type: string }
       - { name: foto_hero, label: Zdjęcie główne, type: image }
       - { name: manifest_eyebrow, label: "Kim jesteśmy — napis", type: string }
       - { name: manifest_tytul, label: "Kim jesteśmy — hasło", type: string }
+      - { name: manifest_txt, label: "Kim jesteśmy — akapit", type: text }
       - { name: manifest_meta, label: "Kim jesteśmy — podpis", type: string }
       - { name: cytat, label: Cytat na zdjęciu, type: text }
-      - { name: cytat_podpis, label: Podpis cytatu, type: string }
+      - { name: cytat_podpis, label: "Zachęta pod cytatem", type: text }
       - { name: foto_scena, label: Zdjęcie przy cytacie, type: image }
       - { name: stopka_copy, label: Stopka, type: string }
 
@@ -241,3 +243,4 @@ content:
       - { name: form_opis, label: Opis, type: text }
       - { name: form_naglowek, label: Nagłówek formularza, type: string }
       - { name: form_podtytul, label: Zdanie pod nagłówkiem, type: string }
+      - { name: form_proby, label: "Informacja o próbach (widoczna dla chętnych do śpiewania)", type: text }

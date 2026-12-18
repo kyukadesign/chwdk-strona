@@ -75,6 +75,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .hero-title em{font-style:italic;color:var(--roz);display:block;}
 .hero-divider{display:block;width:40px;height:1px;background:var(--roz);margin:20px 0;}
 .hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,1.6vw,19px);font-weight:300;font-style:italic;color:var(--mid);margin-bottom:36px;letter-spacing:.04em;}
+.hero-opis{font-size:17px;line-height:1.75;color:var(--szary);max-width:46ch;margin-top:22px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
 .btn-fill{display:inline-block;background:var(--roz-tekst);color:#fff;text-decoration:none;padding:13px 32px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--roz-tekst);transition:background .2s,color .2s;}
 .btn-fill:hover{background:transparent;color:var(--roz)}
@@ -103,11 +104,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px;
     padding:0 clamp(32px,4.4vw,76px) clamp(24px,2.3vw,40px)}
   .hero-kura-bg,.hero-kura-accent{display:none}
-  .hero-tag{grid-column:1;grid-row:1;margin-bottom:9px;color:#FF5C8A}
+  .hero-tag{grid-column:1;grid-row:1;margin-bottom:9px;color:#FF5C8A;text-shadow:0 1px 14px rgba(0,0,0,.6)}
   .hero-tag::before{background:#FF5C8A}
   .hero-title{grid-column:1;grid-row:2;color:#FFFFFF;font-size:clamp(52px,5.9vw,108px);
     line-height:.95;letter-spacing:-.022em;text-shadow:0 2px 30px rgba(0,0,0,.28)}
   .hero-title em{display:inline;color:#FF7EA5}
+  .hero-opis{grid-column:1;grid-row:3;margin-top:12px;max-width:54ch;font-size:16px;
+    color:rgba(255,255,255,.93);text-shadow:0 1px 16px rgba(0,0,0,.55)}
   .hero-cta{grid-column:2;grid-row:1 / span 2;margin-top:0;display:flex;flex-direction:column;
     align-items:stretch;gap:10px;padding-bottom:6px}
   .hero-cta a{text-align:center;min-width:196px}
@@ -185,7 +188,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .scene-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.72) 0%,rgba(10,10,10,0) 60%);display:flex;align-items:center;padding:0 72px;}
 .scene-txt::before{content:'';display:block;width:28px;height:1px;background:var(--roz);margin-bottom:18px;}
 .scene-txt blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.2vw,44px);font-weight:300;font-style:italic;color:#fff;line-height:1.25;margin-bottom:12px;}
-.scene-txt cite{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);font-style:normal;}
+.scene-zacheta{font-size:16px;line-height:1.7;color:rgba(255,255,255,.92);max-width:36ch;margin-top:18px}
+.scene-btn{margin-top:22px}
 
 /* REPORTAŻ */
 .rep-player-wrap{background:var(--dark)}
@@ -306,11 +310,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
   color:var(--szary-ciemne);transition:all .2s}
 .cel-opcja input:checked+span{background:var(--roz-tekst);border-color:var(--roz-tekst);color:#fff}
 .cel-opcja input:focus-visible+span{outline:2px solid var(--dark);outline-offset:2px}
-.cel-info{font-size:12.5px;line-height:1.65;color:var(--mid);margin:-8px 0 22px;padding-left:12px;border-left:2px solid var(--por)}
+.cel-info{font-size:13px;line-height:1.7;color:var(--szary-ciemne);margin:-8px 0 22px;padding-left:12px;border-left:2px solid var(--por)}
 form[data-cel="zapraszam"] .tylko-dolaczenie{display:none}
 form[data-cel="dolaczam"] .tylko-zaproszenie{display:none}
 .btn-wyslij{width:100%;margin-top:6px;background:var(--roz-tekst);color:#fff;border:none;padding:14px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .btn-wyslij:hover{background:#c0103d}
+.form-blad{color:#FF8FA8;font-size:13.5px;line-height:1.6;margin:14px 0 2px}
 .form-success{display:none;text-align:center;padding:40px 20px}
 .form-success-i{font-size:44px;margin-bottom:14px}
 .form-success-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:#fff;margin-bottom:6px}
@@ -447,10 +452,10 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <img fetchpriority="high" decoding="async" width="600" height="544" class="hero-kura-accent" src="a72d95bbba.png" alt="Logo ChWDK">
     <p class="hero-tag">{{hero_tag}}</p>
     <h1 class="hero-title">{{hero_tytul}}</h1>
-    
+    <p class="hero-opis">{{hero_opis}}</p>
     <div class="hero-cta">
-      <a href="#reportaz" class="btn-fill">{{hero_btn1}}</a>
-      <a href="#kontakt" class="btn-out">{{hero_btn2}}</a>
+      <a href="#kontakt" class="btn-fill">{{hero_btn1}}</a>
+      <a href="#reportaz" class="btn-out">{{hero_btn2}}</a>
     </div>
   </div>
   <div class="hero-photo">
@@ -462,7 +467,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 <section class="manifest">
   <p class="eyebrow">{{manifest_eyebrow}}</p>
   <h2 class="h2 manifest-h">{{manifest_tytul}}</h2>
-  <!-- <p class="manifest-txt">Jest nas dwadzieścia kilka &mdash; soprany, mezzosoprany, alty. Na co dzień robimy zupełnie różne rzeczy &mdash; razem tworzymy Chór Wydartych Domom Kur.</p> -->
+  <p class="manifest-txt">{{manifest_txt}}</p>
   <p class="manifest-meta">{{manifest_meta}}</p>
 </section>
 
@@ -961,12 +966,6 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
       <div style="width:40px;height:1px;background:var(--roz);margin-bottom:28px"></div>
       <div class="body-txt" style="max-width:520px">{{dyr_tekst}}
       </div>
-      <div class="dyr-tagi">
-        <span class="dyr-tag">Pierwsza dyrygentka ChWDK</span>
-        <span class="dyr-tag">Zespół Mazowsze</span>
-        <span class="dyr-tag">Zimna wojna</span>
-        <span class="dyr-tag">Trener wokalny</span>
-      </div>
     </div>
   </div>
 </section>
@@ -1160,7 +1159,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <div class="scene-overlay">
     <div class="scene-txt">
       <blockquote>{{cytat}}</blockquote>
-      <cite>{{cytat_podpis}}</cite>
+      <p class="scene-zacheta">{{cytat_podpis}}</p>
+      <a href="#kontakt" class="btn-fill scene-btn">Zaproś chór</a>
     </div>
   </div>
 </div>
@@ -1378,7 +1378,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
             <label class="cel-opcja"><input type="radio" name="cel" value="Zapraszam chór" checked><span>Zapraszam chór</span></label>
             <label class="cel-opcja"><input type="radio" name="cel" value="Chcę śpiewać"><span>Chcę śpiewać z wami</span></label>
           </fieldset>
-          <p class="cel-info tylko-dolaczenie">Próby w każdy poniedziałek w OKej Brwinów. Nie trzeba znać nut ani mieć doświadczenia — wystarczy słuch i chęć śpiewania.</p>
+          <p class="cel-info tylko-dolaczenie">{{form_proby}}</p>
           <div class="pole-row">
             <div class="pole"><label for="f-imie">Imię i nazwisko *</label><input id="f-imie" type="text" autocomplete="name" name="imie" placeholder="Anna Kowalska" required></div>
             <div class="pole tylko-zaproszenie"><label for="f-org">Organizacja</label><input id="f-org" type="text" autocomplete="organization" name="org" placeholder="Festiwal / chór"></div>
@@ -1417,8 +1417,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
         </form>
         <div class="form-success" id="fs">
           <div class="form-success-i">🐓</div>
-          <div class="form-success-t">Dziękujemy za wiadomość!</div>
-          <div class="form-success-s">Odezwiemy się tak szybko, jak to możliwe.</div>
+          <div class="form-success-t">Dziękujemy!</div>
+          <div class="form-success-s">Odpiszemy, gdy tylko oderwiemy się od śpiewania.</div>
         </div>
       </div>
     </div>
@@ -1479,6 +1479,15 @@ document.addEventListener('keydown',e=>{
   odswiez();
 })();
 
+function blad(form,btn){
+  // tresc wpisana w pola zostaje; komunikat pojawia sie nad przyciskiem
+  let k=form.querySelector('.form-blad');
+  if(!k){ k=document.createElement('p'); k.className='form-blad'; k.setAttribute('role','alert');
+          btn.parentNode.insertBefore(k,btn); }
+  k.textContent='Nie udało się wysłać wiadomości. Spróbuj jeszcze raz za chwilę.';
+  btn.textContent=form.querySelector('[value="Chcę śpiewać"]').checked?'Wyślij zgłoszenie':'Wyślij zaproszenie';
+  btn.disabled=false;
+}
 async function handleSubmit(e){
   e.preventDefault();
   const form=e.target, btn=form.querySelector('.btn-wyslij');
@@ -1488,8 +1497,8 @@ async function handleSubmit(e){
     const res=await fetch('/',{method:'POST',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dane});
     if(res.ok){form.style.display='none';document.getElementById('fs').style.display='block';}
-    else{btn.textContent='Błąd — spróbuj ponownie';btn.disabled=false;}
-  }catch{btn.textContent='Błąd — spróbuj ponownie';btn.disabled=false;}
+    else{blad(form,btn);}
+  }catch{blad(form,btn);}
 }
 </script>
 <script>document.getElementById("rok").textContent=new Date().getFullYear();</script>
