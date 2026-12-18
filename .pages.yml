@@ -13,7 +13,6 @@ content:
     fields:
       - { name: eyebrow, label: Napis nad tytułem, type: string }
       - { name: tytul, label: Tytuł sekcji, type: string, description: "Można użyć <br> i <em>kursywy</em>" }
-      - { name: foto_plakat, label: Plakat, type: image }
       - { name: stopka, label: Dopisek pod listą, type: string }
       - name: lata
         label: Lata

@@ -14,6 +14,10 @@ for sciezka in sorted(glob.glob(os.path.join(SP, "tresc-*.json"))):
     teksty.update(json.load(open(sciezka, encoding="utf-8")))
 chor = wczytaj("chor.json")
 teksty.update({k: v for k, v in wczytaj("koncerty.json").items() if k.startswith("foto_")})
+teksty["stopka"] = wczytaj("koncerty.json").get("stopka", "")
+teksty["galeria_lead"] = wczytaj("galeria.json").get("lead", "")
+teksty["nagrania_lead"] = wczytaj("nagrania.json").get("lead", "")
+teksty["nagrania_kanal"] = wczytaj("nagrania.json").get("kanal", "")
 teksty.update({"nowiny_eyebrow": wczytaj("nowiny.json").get("eyebrow",""), "nowiny_tytul": wczytaj("nowiny.json").get("tytul","")})
 chor["kadry_glow"] = wczytaj("kadry-glow.json")          # dane techniczne, poza CMS
 s = open(os.path.join(SP, "szablon.html"), encoding="utf-8").read()
