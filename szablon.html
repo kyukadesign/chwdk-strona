@@ -7,6 +7,7 @@
 <meta name="description" content="{{meta_opis}}">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
+<link rel="canonical" href="https://chwdk.netlify.app/">
 <link rel="icon" type="image/png" sizes="64x64" href="cd5e02255e.png">
 <link rel="apple-touch-icon" sizes="180x180" href="1922339f3a.png">
 
@@ -16,15 +17,15 @@
 <meta property="og:site_name" content="ChWDK">
 <meta property="og:title" content="Chór Wydartych Domom Kur">
 <meta property="og:description" content="Kobiecy chór z Brwinowa na Mazowszu, śpiewający od 2013 roku. Od muzyki ludowej i piosenki warszawskiej po musical, kolędy i muzykę współczesną.">
-<meta property="og:url" content="https://chwdk.pl/">
-<meta property="og:image" content="https://chwdk.pl/og.jpg">
+<meta property="og:url" content="https://chwdk.netlify.app/">
+<meta property="og:image" content="https://chwdk.netlify.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chór Wydartych Domom Kur — cały zespół w białych koszulach i czerwonych koralach">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chór Wydartych Domom Kur">
 <meta name="twitter:description" content="Kobiecy chór z Brwinowa na Mazowszu, śpiewający od 2013 roku. Od muzyki ludowej i piosenki warszawskiej po musical, kolędy i muzykę współczesną.">
-<meta name="twitter:image" content="https://chwdk.pl/og.jpg">
+<meta name="twitter:image" content="https://chwdk.netlify.app/og.jpg">
 
 <link rel="preload" as="image" href="cd5e02255e.png" fetchpriority="high">
 <link rel="preload" as="image" href="hero-zespol.jpg" fetchpriority="high">
@@ -35,7 +36,13 @@
 :root{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 img{max-width:100%;height:auto}
-:root{--roz:#E8175D;--por:#F5A623;--blad:#0E8C8C;--krem:#FFFFFF;--dark:#0F0F0F;--mid:#777;--fiolet:#7B3F98;--kura-logo:url(a72d95bbba.png);}
+:root{--roz:#E8175D;--por:#F5A623;--blad:#0E8C8C;--krem:#FFFFFF;--dark:#0F0F0F;--mid:#5C5C5C;--fiolet:#7B3F98;--kura-logo:url(a72d95bbba.png);
+  --roz-tekst:#C9124F;   /* napisy, linki i przyciski na jasnym tle */
+  --roz-ciemne:#FF5C8D;  /* wyroznienia na ciemnym tle */
+  --por-tekst:#9A5B00;   /* napisy w kolorze pomaranczowym na jasnym tle */
+  --szary:#5C5C5C;       /* akapity na jasnym tle */
+  --szary-ciemne:#B8B8B8;/* kontakt i stopka */
+}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--krem);color:var(--dark);overflow-x:hidden}
 
@@ -48,7 +55,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .nav-links{list-style:none;display:flex;gap:28px}
 .nav-links a{text-decoration:none;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);transition:color .2s;}
 .nav-links a:hover{color:var(--roz)}
-.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+  min-width:44px;min-height:44px;padding:10px;border:0;background:none}
+.nav-burger:focus-visible{outline:3px solid var(--roz-tekst);outline-offset:2px}
 .nav-burger span{display:block;width:24px;height:2px;background:var(--dark);transition:all .3s}
 .nav-mobile{display:none;position:fixed;inset:0;top:68px;background:var(--krem);z-index:190;padding:40px 32px;flex-direction:column;gap:0}
 .nav-mobile.open{display:flex}
@@ -67,7 +76,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .hero-divider{display:block;width:40px;height:1px;background:var(--roz);margin:20px 0;}
 .hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,1.6vw,19px);font-weight:300;font-style:italic;color:var(--mid);margin-bottom:36px;letter-spacing:.04em;}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
-.btn-fill{display:inline-block;background:var(--roz);color:#fff;text-decoration:none;padding:13px 32px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--roz);transition:background .2s,color .2s;}
+.btn-fill{display:inline-block;background:var(--roz-tekst);color:#fff;text-decoration:none;padding:13px 32px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--roz-tekst);transition:background .2s,color .2s;}
 .btn-fill:hover{background:transparent;color:var(--roz)}
 .btn-out{display:inline-block;border:1px solid rgba(0,0,0,.2);color:var(--dark);text-decoration:none;padding:13px 32px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:border-color .2s;}
 .btn-out:hover{border-color:var(--dark)}
@@ -117,7 +126,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
   font-size:clamp(16px,1.3vw,19px);line-height:1.74;color:var(--dark);max-width:40ch;padding-bottom:8px}
 .manifest-meta{grid-column:2;grid-row:3;margin-top:20px;
   font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--roz)}
+  text-transform:uppercase;color:var(--roz-tekst)}
 @media(max-width:900px){
   .manifest{grid-template-columns:1fr;column-gap:0;padding:64px 40px 68px}
   .manifest .eyebrow,.manifest-h,.manifest-txt,.manifest-meta{grid-column:1}
@@ -131,7 +140,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
   .manifest-txt{font-size:15.5px;line-height:1.7}
 }
 
-.eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--roz);margin-bottom:18px;}
+.eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--roz-tekst);margin-bottom:18px;}
 .h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.3vw,66px);font-weight:300;line-height:1.04;letter-spacing:-.018em;margin-bottom:30px;max-width:15ch;}
 .h2 em{font-style:italic;color:var(--roz)}
 
@@ -145,7 +154,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .body-txt p{margin-bottom:14px}
 .os-lista{border-top:1px solid rgba(0,0,0,.1)}
 .os-item{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07)}
-.os-rok{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--roz);min-width:36px;padding-top:2px;}
+.os-rok{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--roz-tekst);min-width:36px;padding-top:2px;}
 .os-txt{font-size:13px;color:var(--dark);line-height:1.6}
 
 /* DYRYGENTKA — PRZEBUDOWANA NA MOBILE */
@@ -155,20 +164,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .dyr-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .dyr-tekst{padding:72px 64px;display:flex;flex-direction:column;justify-content:center;}
 .dyr-tagi{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.dyr-tag{border:1px solid rgba(0,0,0,.1);padding:5px 14px;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#666}
+.dyr-tag{border:1px solid rgba(0,0,0,.1);padding:5px 14px;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--szary)}
 
 /* KALENDARIUM */
 .kal-wrap{background:var(--dark);padding:88px 64px}
 .kal-linia{position:relative;max-width:760px}
 .kal-linia::before{content:'';position:absolute;left:72px;top:8px;bottom:0;width:1px;background:#1f1f1f}
 .kal-item{display:flex;gap:0;align-items:flex-start;padding-bottom:44px}
-.kal-rok{min-width:72px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--roz);padding-top:5px;letter-spacing:.06em}
+.kal-rok{min-width:72px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:5px;letter-spacing:.06em}
 .kal-dot-wrap{position:relative;margin-right:28px;flex-shrink:0}
 .kal-dot{width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:5px;position:relative;z-index:1}
 .kal-dot.szary{background:#1f1f1f;border:1px solid #2a2a2a}
 .kal-dot.teraz{width:14px;height:14px;margin-top:3px;box-shadow:0 0 0 4px rgba(232,23,93,.2)}
 .kal-txt h3{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:#fff;margin-bottom:6px}
-.kal-txt p{font-size:13px;color:#555;line-height:1.7}
+.kal-txt p{font-size:13px;color:var(--szary);line-height:1.7}
 
 /* SCENA FULL */
 .scene-full{height:60vh;min-height:380px;position:relative;overflow:hidden;}
@@ -194,7 +203,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .rep-video-wrap::before{content:'';display:block;padding-bottom:46%;}
 .rep-video-wrap video{position:absolute;inset:0;width:100%;height:100%;background:#000}
 .rep-info{background:#080808;padding:16px 64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1a1a1a;gap:16px;flex-wrap:wrap}
-.rep-info-txt{font-size:13px;color:#444}
+.rep-info-txt{font-size:13px;color:var(--szary)}
 .rep-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,23,93,.08);border:1px solid rgba(232,23,93,.15);padding:5px 12px;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--roz);white-space:nowrap}
 
 /* WIĘCEJ FILMÓW */
@@ -253,7 +262,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .aktual-inner{display:grid;grid-template-columns:minmax(240px,.85fr) 2fr;gap:72px;align-items:start;max-width:var(--kontener);margin:0 auto}
 .aktual-naglowek{position:sticky;top:96px}
 .aktual-batuta{font-size:12px;color:var(--mid);margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}
-.aktual-date{display:inline-block;background:var(--roz);color:#fff;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;margin-bottom:16px}
+.aktual-date{display:inline-block;background:var(--roz-tekst);color:#fff;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;margin-bottom:16px}
 .aktual-miejsce{font-size:14px;color:var(--dark);line-height:1.9}
 .aktual-sep{border:none;border-top:1px solid rgba(0,0,0,.1);margin:10px 0}
 
@@ -262,24 +271,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .en-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
 .en-cta{background:var(--dark);padding:32px}
 .en-cta p.lead{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;font-style:italic;color:#fff;margin-bottom:8px}
-.en-cta p.sub{font-size:13px;color:#555;line-height:1.7;margin-bottom:20px}
+.en-cta p.sub{font-size:13px;color:var(--szary-ciemne);line-height:1.7;margin-bottom:20px}
 
 /* FORMULARZ */
 .form-wrap{background:var(--dark);padding:116px 64px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
 .form-info .h2{color:#fff} .form-info .h2 em{color:var(--roz)}
-.form-opis{font-size:15px;color:#555;line-height:1.85;margin-bottom:32px}
+.form-opis{font-size:15px;color:var(--szary-ciemne);line-height:1.85;margin-bottom:32px}
 .form-lista{border-top:1px solid #1a1a1a}
 .form-punkt{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #1a1a1a}
 .form-punkt::before{content:'';flex:0 0 20px;height:1px;background:var(--roz);margin-top:11px;opacity:.5}
 .form-punkt-i{color:var(--roz);font-size:16px;flex-shrink:0;margin-top:1px}
-.form-punkt-t{font-size:14px;color:#888;line-height:1.6}
+.form-punkt-t{font-size:14px;color:var(--szary-ciemne);line-height:1.6}
 .form-punkt-t strong{color:#ccc;display:block;margin-bottom:2px;font-weight:500}
 .formularz{background:rgba(255,255,255,.04);border:1px solid #1a1a1a;padding:40px}
 .formularz-tytul{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;margin-bottom:6px}
-.formularz-sub{font-size:13px;color:#444;margin-bottom:28px}
+.formularz-sub{font-size:13px;color:var(--szary-ciemne);margin-bottom:28px}
 .pole{margin-bottom:16px}
-.pole label{display:block;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#444;margin-bottom:6px}
+.pole label{display:block;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--szary-ciemne);margin-bottom:6px}
 .pole input,.pole select,.pole textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid #1f1f1f;color:#ddd;padding:11px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;appearance:none}
 .pole input:focus,.pole select:focus,.pole textarea:focus{border-color:var(--roz);background:rgba(232,23,93,.04)}
 .pole input::placeholder,.pole textarea::placeholder{color:#333}
@@ -288,30 +297,32 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .pole textarea{height:90px;resize:vertical}
 .pole-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cel-wybor{display:flex;gap:8px;margin-bottom:22px}
+.cel-wybor{border:0;padding:0;min-width:0}
+.dla-czytnika{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cel-opcja{flex:1;position:relative;cursor:pointer}
 .cel-opcja input{position:absolute;opacity:0;width:0;height:0}
 .cel-opcja span{display:block;text-align:center;padding:13px 10px;border:1px solid rgba(15,15,15,.18);border-radius:2px;
   font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--mid);transition:all .2s}
-.cel-opcja input:checked+span{background:var(--roz);border-color:var(--roz);color:#fff}
+  color:var(--szary-ciemne);transition:all .2s}
+.cel-opcja input:checked+span{background:var(--roz-tekst);border-color:var(--roz-tekst);color:#fff}
 .cel-opcja input:focus-visible+span{outline:2px solid var(--dark);outline-offset:2px}
 .cel-info{font-size:12.5px;line-height:1.65;color:var(--mid);margin:-8px 0 22px;padding-left:12px;border-left:2px solid var(--por)}
 form[data-cel="zapraszam"] .tylko-dolaczenie{display:none}
 form[data-cel="dolaczam"] .tylko-zaproszenie{display:none}
-.btn-wyslij{width:100%;margin-top:6px;background:var(--roz);color:#fff;border:none;padding:14px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.btn-wyslij{width:100%;margin-top:6px;background:var(--roz-tekst);color:#fff;border:none;padding:14px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .btn-wyslij:hover{background:#c0103d}
 .form-success{display:none;text-align:center;padding:40px 20px}
 .form-success-i{font-size:44px;margin-bottom:14px}
 .form-success-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:#fff;margin-bottom:6px}
-.form-success-s{font-size:13px;color:#555}
+.form-success-s{font-size:13px;color:var(--szary-ciemne)}
 
 /* FOOTER */
 footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot-logo{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:#fff;letter-spacing:.08em}
 .foot-logo em{font-style:normal;color:var(--roz)}
-.foot-copy{font-size:12px;color:#2a2a2a}
+.foot-copy{font-size:12px;color:var(--szary-ciemne)}
 .foot-links{display:flex;gap:20px}
-.foot-links a{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2a2a2a;text-decoration:none;transition:color .2s;padding:14px 6px;display:inline-block}
+.foot-links a{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--szary-ciemne);text-decoration:none;transition:color .2s;padding:14px 6px;display:inline-block}
 .foot-links a:hover{color:var(--roz)}
 
 /* ══════════════════════════
@@ -412,9 +423,10 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 <nav>
   <a href="#" class="logo"><img fetchpriority="high" decoding="async" width="600" height="544" src="a72d95bbba.png" alt="" class="logo-kura">ChWDK</a>
   <ul class="nav-links"><li><a href="#grzeda">Zespół</a></li><li><a href="#reportaz">Posłuchaj</a></li><li><a href="#aktualnosci">Koncerty</a></li><li><a href="#o-nas">Historia</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#english">EN</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
-  <div class="nav-burger" onclick="toggleMenu()" id="burger">
+  <button type="button" class="nav-burger" id="burger" onclick="toggleMenu()"
+          aria-expanded="false" aria-controls="nav-mobile" aria-label="Otwórz menu">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <div class="nav-mobile" id="nav-mobile">
@@ -735,7 +747,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   var GRZEBIENIE=['var(--roz)','var(--por)','var(--fiolet)','var(--blad)'];
   var GRUPY=[{k:'sopran',e:'Soprany',c:'var(--roz)',n:'sopran'},
              {k:'mezzosopran',e:'Mezzo',c:'var(--fiolet)',n:'mezzosopran'},
-             {k:'alt',e:'Alty',c:'var(--por)',n:'alt'}];
+             {k:'alt',e:'Alty',c:'var(--por-tekst)',n:'alt'}];
 
   var scena=document.getElementById('grz-scena');
   var PW=scena?policzPW():104;
@@ -945,7 +957,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div class="dyr-tekst">
       <p class="eyebrow">{{dyr_eyebrow}}</p>
       <h2 class="h2">{{dyr_tytul}}</h2>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#999;margin-bottom:28px;font-weight:300">{{dyr_rola}}</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--szary);margin-bottom:28px;font-weight:300">{{dyr_rola}}</p>
       <div style="width:40px;height:1px;background:var(--roz);margin-bottom:28px"></div>
       <div class="body-txt" style="max-width:520px">{{dyr_tekst}}
       </div>
@@ -1095,7 +1107,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 .now-lupa:hover::after,.now-lupa:focus-visible::after{background:rgba(0,0,0,.14)}
 .now-foto img{width:100%;height:auto;display:block}
 .now-data{font-family:'Syne',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--roz);margin:0 0 10px}
+  text-transform:uppercase;color:var(--roz-tekst);margin:0 0 10px}
 .now-tytul{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,38px);font-weight:400;
   line-height:1.12;color:var(--dark);margin:0 0 16px}
 .now-txt .body-txt p{font-size:15.5px;line-height:1.75;color:var(--mid);margin-bottom:12px;max-width:var(--miara)}
@@ -1324,10 +1336,10 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     </div>
     <div>
       <div style="border-top:1px solid rgba(0,0,0,.1);margin-bottom:28px">
-        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz);min-width:36px;padding-top:2px">2024</span><span style="font-size:13px;color:var(--dark);line-height:1.6">Participant · <em>Warsaw Autumn</em> international festival</span></div>
-        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz);min-width:36px;padding-top:2px">2020</span><span style="font-size:13px;color:var(--dark);line-height:1.6">Concert · Church of the Assumption of the Virgin Mary, Vilnius</span></div>
-        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz);min-width:36px;padding-top:2px">2016</span><span style="font-size:13px;color:var(--dark);line-height:1.6">Silver Award · National Carol Competition, Chełmno</span></div>
-        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz);min-width:36px;padding-top:2px"></span><span style="font-size:13px;color:var(--dark);line-height:1.6">Bronze Awards · Rzeszów &amp; Goniądz + special award</span></div>
+        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-tekst);min-width:36px;padding-top:2px">2024</span><span style="font-size:13px;color:var(--dark);line-height:1.6">Participant · <em>Warsaw Autumn</em> international festival</span></div>
+        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-tekst);min-width:36px;padding-top:2px">2020</span><span style="font-size:13px;color:var(--dark);line-height:1.6">Concert · Church of the Assumption of the Virgin Mary, Vilnius</span></div>
+        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-tekst);min-width:36px;padding-top:2px">2016</span><span style="font-size:13px;color:var(--dark);line-height:1.6">Silver Award · National Carol Competition, Chełmno</span></div>
+        <div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)"><span style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-tekst);min-width:36px;padding-top:2px"></span><span style="font-size:13px;color:var(--dark);line-height:1.6">Bronze Awards · Rzeszów &amp; Goniądz + special award</span></div>
       </div>
       <div class="en-cta">
         <p class="lead">{{en_cta_tytul}}</p>
@@ -1361,22 +1373,23 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
           <input type="hidden" name="form-name" value="kontakt">
           <p hidden><label>Nie wypełniaj: <input name="bot-field"></label></p>
           <input type="hidden" name="temat" value="Zaproszenie / współpraca">
-          <div class="cel-wybor" role="radiogroup" aria-label="W jakiej sprawie piszesz">
+          <fieldset class="cel-wybor">
+            <legend class="dla-czytnika">W jakiej sprawie piszesz?</legend>
             <label class="cel-opcja"><input type="radio" name="cel" value="Zapraszam chór" checked><span>Zapraszam chór</span></label>
             <label class="cel-opcja"><input type="radio" name="cel" value="Chcę śpiewać"><span>Chcę śpiewać z wami</span></label>
-          </div>
+          </fieldset>
           <p class="cel-info tylko-dolaczenie">Próby w każdy poniedziałek w OKej Brwinów. Nie trzeba znać nut ani mieć doświadczenia — wystarczy słuch i chęć śpiewania.</p>
           <div class="pole-row">
-            <div class="pole"><label>Imię i nazwisko *</label><input type="text" name="imie" placeholder="Anna Kowalska" required></div>
-            <div class="pole tylko-zaproszenie"><label>Organizacja</label><input type="text" name="org" placeholder="Festiwal / chór"></div>
+            <div class="pole"><label for="f-imie">Imię i nazwisko *</label><input id="f-imie" type="text" autocomplete="name" name="imie" placeholder="Anna Kowalska" required></div>
+            <div class="pole tylko-zaproszenie"><label for="f-org">Organizacja</label><input id="f-org" type="text" autocomplete="organization" name="org" placeholder="Festiwal / chór"></div>
           </div>
           <div class="pole-row">
-            <div class="pole"><label>E-mail *</label><input type="email" name="email" placeholder="anna@festiwal.pl" required></div>
-            <div class="pole"><label>Telefon</label><input type="tel" name="tel" placeholder="+48 000 000 000"></div>
+            <div class="pole"><label for="f-email">E-mail *</label><input id="f-email" type="email" autocomplete="email" name="email" placeholder="anna@festiwal.pl" required></div>
+            <div class="pole"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" autocomplete="tel" name="tel" placeholder="+48 000 000 000"></div>
           </div>
           <div class="pole tylko-zaproszenie">
-            <label>Rodzaj współpracy</label>
-            <select name="rodzaj">
+            <label for="f-rodzaj">Rodzaj współpracy</label>
+            <select id="f-rodzaj" name="rodzaj">
               <option value="">— wybierz —</option>
               <option>Festiwal chóralny</option>
               <option>Koncert kameralny</option>
@@ -1387,19 +1400,19 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
             </select>
           </div>
           <div class="pole-row tylko-zaproszenie">
-            <div class="pole"><label>Proponowana data</label><input type="text" name="data" placeholder="np. czerwiec 2027"></div>
-            <div class="pole"><label>Miejsce</label><input type="text" name="miejsce" placeholder="np. Kraków"></div>
+            <div class="pole"><label for="f-data">Proponowana data</label><input id="f-data" type="text" name="data" placeholder="np. czerwiec 2027"></div>
+            <div class="pole"><label for="f-miejsce">Miejsce</label><input id="f-miejsce" type="text" name="miejsce" placeholder="np. Kraków"></div>
           </div>
           <div class="pole tylko-dolaczenie">
-            <label>Twój głos — jeśli wiesz</label>
-            <select name="glos">
+            <label for="f-glos">Twój głos — jeśli wiesz</label>
+            <select id="f-glos" name="glos">
               <option value="">— nie wiem, sprawdzimy razem —</option>
               <option>Sopran</option>
               <option>Mezzosopran</option>
               <option>Alt</option>
             </select>
           </div>
-          <div class="pole"><label>Wiadomość *</label><textarea name="msg" placeholder="Opowiedz nam więcej..." required></textarea></div>
+          <div class="pole"><label for="f-msg">Wiadomość *</label><textarea id="f-msg" name="msg" placeholder="Opowiedz nam więcej..." required></textarea></div>
           <button type="submit" class="btn-wyslij">Wyślij wiadomość</button>
         </form>
         <div class="form-success" id="fs">
@@ -1432,7 +1445,20 @@ function toggleMenu(){
   b.querySelectorAll('span')[1].style.opacity=open?'0':'1';
   b.querySelectorAll('span')[2].style.transform=open?'rotate(-45deg) translate(5px,-5px)':'';
   document.body.style.overflow=open?'hidden':'';
+  b.setAttribute('aria-expanded', open?'true':'false');
+  b.setAttribute('aria-label', open?'Zamknij menu':'Otwórz menu');
+  if(open){ const a=m.querySelector('a'); if(a) a.focus(); } else { b.focus(); }
 }
+// przy otwartym menu klawisz Tab krazy po jego linkach, nie ucieka na strone pod spodem
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Tab') return;
+  const m=document.getElementById('nav-mobile');
+  if(!m || !m.classList.contains('open')) return;
+  const f=[document.getElementById('burger')].concat([].slice.call(m.querySelectorAll('a')));
+  const i=f.indexOf(document.activeElement);
+  if(e.shiftKey && (i<=0)){ e.preventDefault(); f[f.length-1].focus(); }
+  else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(document.getElementById('nav-mobile').classList.contains('open')) toggleMenu();

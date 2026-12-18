@@ -30,13 +30,43 @@ def sciezka(x):
     return str(x or "").lstrip("/")
 
 def koncerty_html(d):
-    cz, wszystkie = [], [(r, k) for r in d["lata"] for k in r["koncerty"]]
+    """Dzieli koncerty na najblizsze (rosnaco) i minione (malejaco).
+    Wydarzenie jest najblizsze do konca swojego dnia. Termin bez dokladnej daty
+    (np. "wiosna") trafia na koniec najblizszych."""
+    import datetime
+    dzis = datetime.date.today()
+    przyszle, minione = [], []
     for rok in d["lata"]:
-        cz.append('      <div class="aktual-date">%s</div>' % rok["rok"])
-        for k in rok["koncerty"]:
-            cz.append('      <div class="aktual-miejsce"><strong>%s</strong>%s</div>' % (k.get("kiedy", ""), k.get("opis", "")))
-            if (rok, k) != wszystkie[-1]:
+        r = str(rok.get("rok", "")).strip()
+        for k in rok.get("koncerty", []):
+            kiedy = (k.get("kiedy") or "").strip()
+            czesci = kiedy.rstrip(".").split(".")
+            data = None
+            if len(czesci) == 2 and czesci[0].isdigit() and czesci[1].isdigit():
+                try:
+                    data = datetime.date(int(r), int(czesci[1]), int(czesci[0]))
+                except ValueError:
+                    data = None
+            etykieta = (kiedy + r) if data else ("%s %s" % (kiedy, r)).strip()
+            wpis = (data, etykieta, k.get("opis", ""))
+            if data is None or data >= dzis:
+                przyszle.append(wpis)
+            else:
+                minione.append(wpis)
+    przyszle.sort(key=lambda w: (w[0] is None, w[0] or datetime.date.max))
+    minione.sort(key=lambda w: w[0] or datetime.date.min, reverse=True)
+
+    cz = []
+    grupy = [g for g in (("Najbliższe", przyszle), ("Za nami", minione)) if g[1]]
+    for nazwa, lista in grupy:
+        cz.append('      <div class="aktual-date">%s</div>' % nazwa)
+        for nr, (data, etykieta, opis) in enumerate(lista):
+            atr = ' data-data="%s"' % data.isoformat() if data else ""
+            cz.append('      <div class="aktual-miejsce"%s><strong>%s</strong>%s</div>' % (atr, etykieta, opis))
+            if not (nazwa == grupy[-1][0] and nr == len(lista) - 1):
                 cz.append('      <hr class="aktual-sep">')
+    if not przyszle:
+        cz.insert(0, '      <div class="aktual-miejsce"><strong>Nowe terminy wkrótce.</strong></div>')
     return "\n".join(cz)
 
 def nagrania_html(d):
@@ -46,10 +76,9 @@ def nagrania_html(d):
                   '<span class="pos-poz-min"><img src="yt-%s.jpg" width="720" height="405" alt="" loading="lazy" decoding="async"></span>'
                   '<span class="pos-poz-txt"><b>%s</b><span>%s</span></span></button></li>'
                   % (" aktywny" if n == 0 else "", f.get("yt", ""),
-                     f.get("tytul") or f.get("tytul_widoczny", ""),
-                     f.get("miejsce_atrybut") or f.get("miejsce", ""),
+                     f.get("tytul", ""), f.get("miejsce", ""),
                      ' aria-current="true"' if n == 0 else "", f.get("yt", ""),
-                     f.get("tytul_widoczny") or f.get("tytul", ""), f.get("miejsce", "")))
+                     f.get("tytul", ""), f.get("miejsce", "")))
     return "\n".join(cz)
 
 def galeria_html(d):
@@ -76,7 +105,7 @@ def kalendarium_html(d):
     for n, w in enumerate(d["wpisy"]):
         ost = n == len(d["wpisy"]) - 1
         duza, wyr, rok = w.get("duza_kropka", False), w.get("wyroznione", True), w.get("rok", "")
-        rok_st = 'min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz);padding-top:%dpx%s' % (
+        rok_st = 'min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:%dpx%s' % (
             2 if duza else 4, ';letter-spacing:.06em' if rok else '')
         if duza:
             kropka = ('<div style="width:14px;height:14px;border-radius:50%;background:var(--roz);margin-top:2px;'
