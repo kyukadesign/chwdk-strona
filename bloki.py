@@ -99,3 +99,27 @@ def kalendarium_html(d):
 def repertuar_html(d):
     return "\n".join('    <div class="rep-item"><div class="rep-nr">%s</div><div class="rep-name">%s</div>'
                      '<div class="rep-desc">%s</div></div>' % (k.get("nr", ""), k.get("nazwa", ""), k.get("opis", "")) for k in d["karty"])
+
+
+def nowiny_html(d):
+    cz = []
+    for w in d.get("wpisy", []):
+        yt = (w.get("yt") or "").strip()
+        klasa = "now-wpis" + ("" if (w.get("foto") or yt) else " now-sam-tekst") + (" now-pion" if yt else "")
+        cz.append('  <article class="%s">' % klasa)
+        if yt:
+            cz.append('    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="%s" '
+                      'aria-label="Odtwórz zapowiedź: %s">'
+                      '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
+                      '<span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'
+                      '</button></div>' % (yt, w.get("tytul", ""), yt))
+        elif w.get("foto"):
+            cz.append('    <div class="now-foto"><img src="%s" alt="%s" width="1400" height="787" loading="lazy" decoding="async"></div>'
+                      % (sciezka(w["foto"]), w.get("foto_alt", "")))
+        cz.append('    <div class="now-txt">')
+        cz.append('      <p class="now-data">%s</p>' % w.get("data", ""))
+        cz.append('      <h3 class="now-tytul">%s</h3>' % w.get("tytul", ""))
+        cz.append('      <div class="body-txt">%s</div>' % w.get("tekst", ""))
+        cz.append('    </div>')
+        cz.append('  </article>')
+    return "\n".join(cz)

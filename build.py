@@ -9,11 +9,12 @@ teksty = {}
 for sciezka in sorted(glob.glob(os.path.join(SP, "tresc-*.json"))):
     nazwa = os.path.basename(sciezka)
     if nazwa in ("tresc-chor.json", "tresc-kadry-glow.json", "tresc-koncerty.json", "tresc-nagrania.json",
-                 "tresc-galeria.json", "tresc-kalendarium.json", "tresc-repertuar.json"):
+                 "tresc-galeria.json", "tresc-kalendarium.json", "tresc-repertuar.json", "tresc-nowiny.json"):
         continue
     teksty.update(json.load(open(sciezka, encoding="utf-8")))
 chor = wczytaj("chor.json")
 teksty.update({k: v for k, v in wczytaj("koncerty.json").items() if k.startswith("foto_")})
+teksty.update({"nowiny_eyebrow": wczytaj("nowiny.json").get("eyebrow",""), "nowiny_tytul": wczytaj("nowiny.json").get("tytul","")})
 chor["kadry_glow"] = wczytaj("kadry-glow.json")          # dane techniczne, poza CMS
 s = open(os.path.join(SP, "szablon.html"), encoding="utf-8").read()
 c, dyr, glowy = bloki.chor_js(chor)
@@ -22,7 +23,8 @@ blok = {"CHOR": c, "DYR": dyr, "GLOWY": glowy,
         "NAGRANIA": bloki.nagrania_html(wczytaj("nagrania.json")),
         "GALERIA": bloki.galeria_html(wczytaj("galeria.json")),
         "KALENDARIUM": bloki.kalendarium_html(wczytaj("kalendarium.json")),
-        "REPERTUAR": bloki.repertuar_html(wczytaj("repertuar.json"))}
+        "REPERTUAR": bloki.repertuar_html(wczytaj("repertuar.json")),
+        "NOWINY": bloki.nowiny_html(wczytaj("nowiny.json"))}
 for k, v in blok.items(): s = s.replace("{{%s}}" % k, v)
 for k, v in teksty.items():
     if k.startswith("foto_"): v = str(v).lstrip("/")      # CMS zapisuje /plik.jpg

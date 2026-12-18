@@ -8,6 +8,14 @@
       "rok": "2027",
       "koncerty": [
         {
+          "kiedy": "16.01.",
+          "opis": " · Brwinów, Miejska Hala Sportowa — koncert kolęd, występ przed Pospieszalskimi"
+        },
+        {
+          "kiedy": "24.01.",
+          "opis": " · Podkowa Leśna, Pałacyk — koncert kolęd i pastorałek, godz. 12.30–13.30"
+        },
+        {
           "kiedy": "wiosna",
           "opis": " · Podkowa Leśna, udział w spektaklu „Posłuchajcie ludzie mojej opowieści”"
         }
@@ -16,6 +24,14 @@
     {
       "rok": "2026",
       "koncerty": [
+        {
+          "kiedy": "21.12.",
+          "opis": " · Brwinów, Biblioteka Publiczna — próba otwarta, godz. 19.00"
+        },
+        {
+          "kiedy": "12.12.",
+          "opis": " · Pruszków, XXVII Przegląd Kolęd i Pastorałek „Śpiewajmy i grajmy Mu”"
+        },
         {
           "kiedy": "20.09.",
           "opis": " · Milanówek, Festiwal Sploty"
