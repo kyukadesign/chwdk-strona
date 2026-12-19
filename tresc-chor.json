@@ -17,6 +17,28 @@
       "skrzydlo": 0
     },
     {
+      "imie": "Andrea",
+      "glos": "sopran",
+      "foto": null,
+      "rot": 1.8,
+      "dy": -3,
+      "kolor": 1,
+      "grzebien": 0,
+      "odbicie": 1,
+      "skrzydlo": 0
+    },
+    {
+      "imie": "Ania",
+      "glos": "sopran",
+      "foto": null,
+      "rot": -2.2,
+      "dy": 2,
+      "kolor": 2,
+      "grzebien": 1,
+      "odbicie": 0,
+      "skrzydlo": 0
+    },
+    {
       "imie": "Jagoda",
       "glos": "sopran",
       "foto": "c-jagoda.jpg",

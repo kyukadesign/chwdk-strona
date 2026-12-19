@@ -24,6 +24,14 @@ teksty["scena_srcset"] = bloki.mniejszy(teksty.get("foto_scena", ""), 480,
                                         "(min-width:900px) 520px, 100vw")
 teksty["onas_srcset"] = bloki.mniejszy(teksty.get("foto_o_nas", ""), 480,
                                        "(min-width:900px) 520px, 100vw")
+# nadpisy nad tytulami: akapit powstaje tylko wtedy, gdy tekst jest wpisany
+def _nadpis(t):
+    t = str(t or "").strip()
+    return ('<p class="eyebrow">%s</p>' % t) if t else ""
+teksty["dolacz_nadpis"] = _nadpis(teksty.get("dolacz_eyebrow"))
+teksty["form_nadpis"] = _nadpis(teksty.get("form_eyebrow"))
+teksty["repertuar_nadpis"] = _nadpis(wczytaj("repertuar.json").get("eyebrow"))
+teksty["historia_nadpis"] = _nadpis(wczytaj("kalendarium.json").get("eyebrow"))
 teksty.update({"nowiny_eyebrow": wczytaj("nowiny.json").get("eyebrow",""), "nowiny_tytul": wczytaj("nowiny.json").get("tytul","")})
 _hero = str(teksty.get("foto_hero", "")).lstrip("/")
 _atrybut, _lista = bloki.warianty_zdjecia(_hero, katalog=SP)

@@ -72,7 +72,7 @@ img{max-width:100%;height:auto}
   /* tla sekcji: jasne na zmiane, ciemne tylko galeria oraz kontakt ze stopka */
   --tlo-a:#FFFFFF;       /* jasne, co druga sekcja */
   --tlo-b:#FBF7F1;       /* cieple, co druga sekcja */
-  --tlo-ciemne:#0F0F0F;
+  --tlo-ciemne:#1A1512;   /* cieply, prawie czarny — pasuje do kremowej palety */
   --linia:rgba(0,0,0,.1);        /* kreski na jasnym tle */
   --linia-ciemna:rgba(255,255,255,.14);
   /* rozmiary pisma — zaden napis nie schodzi ponizej 13 px */
@@ -282,7 +282,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   .hero-cta{grid-column:2;grid-row:1 / span 2;margin-top:0;display:flex;flex-direction:column;
     align-items:stretch;gap:10px;padding-bottom:6px}
   .hero-cta a{text-align:center;min-width:196px}
-  .hero-cta   .hero-cta }
+}
 
 /* MANIFEST — krotki pomost miedzy hero a kurnikiem */
 .manifest{background:var(--krem);padding:104px 64px 112px;
@@ -850,7 +850,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 }
 
 /* ===== kurnik — kompakt: naglowek z naczelna kura, stado w jednej skali ===== */
-#grzeda{--bok-g:max(var(--gutter,clamp(24px,5vw,72px)),calc((100% - 1400px) / 2))}
+#grzeda{--bok-g:var(--bok)}   /* kurnik trzyma te sama linie co reszta strony */
 .grz-gora{position:relative;z-index:4;margin-bottom:36px}
 .grz-naglowek{margin:0!important;max-width:620px}
 .grz-etykieta{font-size:clamp(24px,2.5vw,36px);margin:0 0 -4px;gap:18px}
@@ -1002,19 +1002,21 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   --gutter:clamp(24px,5vw,72px);
   --kontener:1240px;
   --bok:max(var(--gutter), calc((100% - var(--kontener)) / 2));
-  --sek:clamp(64px,8vw,112px);
-  --sek-s:clamp(52px,6vw,84px);
+  --sek:clamp(46px,6.2vw,92px);
+  --sek-s:clamp(38px,5vw,70px);
   --miara:64ch;
 }
 /* wspolny kontener */
-.manifest,.pos-wrap,.aktual-wrap,.rep-wrap,@media(min-width:769px){ .gl-wrap{padding-left:var(--bok)!important;padding-right:var(--bok)!important} }
+.manifest,.pos-wrap,.aktual-wrap,.rep-wrap,.now-wrap,.dol-wrap,.hist-wrap,.form-wrap,.gl-wrap{
+  padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 /* rytm pionowy: sekcje glowne i ciche */
 .manifest,.pos-wrap,.aktual-wrap,.form-wrap,.gl-wrap,.now-wrap,#historia,#grzeda{
   padding-top:var(--sek)!important;padding-bottom:var(--sek)!important}
 .rep-wrap,.dyr-tekst{padding-top:var(--sek);padding-bottom:var(--sek)}
 /* miara tekstu — wiersze 45–75 znakow */
-.aktual-wrap p,#historia p,/* czytelnosc: tekst ciagly nie mniejszy niz 15 px */
+.aktual-wrap p,#historia p{max-width:var(--miara)}
+/* czytelnosc: tekst ciagly nie mniejszy niz 15 px */
 #historia p[style*="font-size:13px"]{font-size:16px!important;line-height:1.72!important}
 .onas-tekst span[style*="font-size:13px"]{font-size:16px!important;line-height:1.6}
 .os-txt{font-size:16px;line-height:1.6}
@@ -1175,6 +1177,44 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
   .hero-photo img{object-fit:cover;object-position:center 32%}
   /* formularz w dwoch kolumnach dawal pola po 100 px — podpowiedzi sie nie miescily */
   .form-grid{grid-template-columns:1fr;gap:44px}
+}
+
+/* ================= JEDNA STYLISTYKA ROZDZIALOW =================
+   Wzorzec to pierwszy ekran: kreska, nadpis wersalikami, tytul, opis —
+   wszystko przy lewej krawedzi, te same odstepy w kazdym rozdziale. */
+.eyebrow{display:flex;align-items:center;gap:10px;line-height:1.3;
+  letter-spacing:.22em;margin-bottom:10px}
+.eyebrow::before{content:'';display:block;flex:0 0 auto;
+  width:24px;height:1px;background:currentColor;opacity:.9}
+.h2{margin-bottom:20px}
+.manifest .eyebrow,.pos-naglowek .eyebrow{margin-bottom:10px}
+/* kontakt ma ciemne tlo — nadpis w jasniejszym rozu, zeby byl czytelny */
+.form-info .eyebrow{color:#FF5C8A}
+
+/* „Kim jestesmy" — przy lewej, tak jak pierwszy ekran */
+.manifest{align-items:flex-start!important;text-align:left!important}
+.manifest-h{margin:0 0 18px!important}
+.manifest-txt{max-width:var(--miara);align-self:flex-start}
+/* pierwszy ekran i „Zaspiewaj z nami" — ta sama linia startu co reszta */
+.hero-panel{padding-left:var(--bok);padding-right:var(--bok)}
+.dol-inner{margin-left:0!important;margin-right:0!important;max-width:var(--miara)}
+.manifest-meta{display:block!important;text-align:left;
+  margin:22px 0 0!important;padding:0!important;max-width:var(--miara)}
+.manifest-meta::before,.manifest-meta::after{display:none}
+.manifest::before{left:auto;right:-8%;transform:translate(0,-46%) rotate(-4deg)}
+
+/* „Zaspiewaj z nami" — ten sam uklad, nie wysrodkowany */
+.dol-wrap{text-align:left}
+.gl-naglowek{padding-left:0}
+/* ten sam rytm pionowy w kazdym rozdziale */
+.manifest,.dol-wrap{padding-top:var(--sek)!important;padding-bottom:var(--sek)!important}
+.dol-txt{max-width:var(--miara);margin-left:0;margin-right:0}
+
+/* belka z najblizszym koncertem: podpis i data jeden pod drugim, bez luki */
+@media(max-width:768px){
+  .pasek-konc{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px}
+  .pasek-etykieta{line-height:1.25}
+  .pasek-tresc{line-height:1.35}
 }
 </style>
 
@@ -1594,6 +1634,7 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 <!-- ZAŚPIEWAJ Z NAMI -->
 <section class="dol-wrap" id="dolacz">
   <div class="dol-inner">
+    {{dolacz_nadpis}}
     <h2 class="h2 dol-h">{{dolacz_tytul}}</h2>
     <p class="dol-txt">{{dolacz_txt}}</p>
     <a href="#kontakt" class="btn-fill dol-btn" data-cel="dolaczam">{{dolacz_btn}}</a>
@@ -1602,6 +1643,7 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 
 <!-- REPERTUAR -->
 <section class="rep-wrap" id="repertuar">
+  {{repertuar_nadpis}}
   <h2 class="h2">Co śpiewamy</h2>
   <div class="rep-grid">
 {{REPERTUAR}}
@@ -1621,6 +1663,7 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 <!-- KALENDARIUM -->
 <section class="hist-wrap" id="historia">
   <div class="hist-nag">
+    {{historia_nadpis}}
     <h2 class="h2 hist-h">Nasza droga</h2>
   </div>
 
@@ -1727,6 +1770,7 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 <section class="form-wrap" id="kontakt">
   <div class="form-grid">
     <div class="form-info">
+      {{form_nadpis}}
       <h2 class="h2">{{form_tytul}}</h2>
       <p class="form-opis">{{form_opis}}</p>
       <div class="form-lista">

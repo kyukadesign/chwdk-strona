@@ -34,6 +34,7 @@ content:
     path: tresc-dolacz.json
     format: json
     fields:
+      - { name: dolacz_eyebrow, label: Napis nad tytułem, type: string }
       - { name: dolacz_tytul, label: Tytuł sekcji, type: string, description: "Można użyć <em>kursywy</em>" }
       - { name: dolacz_txt, label: Tekst, type: text, description: "Kiedy i gdzie są próby, dla kogo" }
       - { name: dolacz_btn, label: Napis na przycisku, type: string }
@@ -145,6 +146,7 @@ content:
     path: tresc-kalendarium.json
     format: json
     fields:
+      - { name: eyebrow, label: Napis nad tytułem, type: string }
       - { name: tytul, label: Tytuł sekcji, type: string }
       - name: wpisy
         label: Wpisy
@@ -163,6 +165,7 @@ content:
     path: tresc-repertuar.json
     format: json
     fields:
+      - { name: eyebrow, label: Napis nad tytułem, type: string }
       - { name: tytul, label: Tytuł sekcji, type: string }
       - name: karty
         label: Karty
@@ -258,6 +261,7 @@ content:
     path: tresc-formularz.json
     format: json
     fields:
+      - { name: form_eyebrow, label: Napis nad tytułem, type: string }
       - { name: form_tytul, label: Tytuł sekcji, type: string }
       - { name: form_opis, label: Opis, type: text }
       - { name: form_naglowek, label: Nagłówek formularza, type: string }
