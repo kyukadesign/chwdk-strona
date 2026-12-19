@@ -135,6 +135,7 @@ content:
           - { name: data, label: Data, type: string, description: "Np. 21 grudnia 2026, godz. 19.00" }
           - { name: tekst, label: Treść, type: rich-text, description: "Każdy akapit w osobnej linii" }
           - { name: yt, label: Film z YouTube, type: string, description: "Tylko identyfikator, np. hgRoMK2JmJQ — zostaw puste, jeśli wpis ma zdjęcie" }
+          - { name: klatka, label: Obrazek filmu, type: image, description: "Pionowy kadr pokazywany przed odtworzeniem. Puste = YouTube wybierze sam, zwykle gorzej" }
           - { name: foto, label: Zdjęcie, type: image, description: "Zostaw puste, jeśli wpis ma film" }
           - { name: foto_alt, label: Opis zdjęcia, type: string, description: "Dla osób niewidomych i wyszukiwarek" }
 

@@ -234,12 +234,14 @@ def nowiny_html(d):
         klasa = "now-wpis" + ("" if (w.get("foto") or yt) else " now-sam-tekst") + (" now-pion" if yt else "")
         cz.append('  <article class="%s">' % klasa)
         if yt:
+            mini = (w.get("klatka") or "").strip()
+            zrodlo = (sciezka(mini) if mini
+                      else "https://i.ytimg.com/vi/%s/oardefault.jpg" % yt)
             cz.append('    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="%s" '
                       'aria-label="Odtwórz zapowiedź: %s">'
-                      '<img src="https://i.ytimg.com/vi/%s/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" '
-                      'onerror="this.onerror=null;this.src=&quot;https://i.ytimg.com/vi/%s/hqdefault.jpg&quot;">'
+                      '<img src="%s" alt="" width="1080" height="1920" loading="lazy" decoding="async">'
                       '<span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'
-                      '</button></div>' % (yt, w.get("tytul", ""), yt, yt))
+                      '</button></div>' % (yt, w.get("tytul", ""), zrodlo))
         elif w.get("foto"):
             cz.append('    <div class="now-foto"><button type="button" class="gl-btn now-lupa" '
                       'data-duze="%s" data-opis="%s" data-miejsce="%s" aria-label="Powiększ zdjęcie: %s">'
