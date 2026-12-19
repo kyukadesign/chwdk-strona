@@ -19,6 +19,13 @@ teksty["galeria_lead"] = wczytaj("galeria.json").get("lead", "")
 teksty["nagrania_lead"] = wczytaj("nagrania.json").get("lead", "")
 teksty["nagrania_kanal"] = wczytaj("nagrania.json").get("kanal", "")
 teksty.update({"nowiny_eyebrow": wczytaj("nowiny.json").get("eyebrow",""), "nowiny_tytul": wczytaj("nowiny.json").get("tytul","")})
+_hero = str(teksty.get("foto_hero", "")).lstrip("/")
+_atrybut, _lista = bloki.warianty_zdjecia(_hero, katalog=SP)
+teksty["hero_srcset"] = _atrybut
+_dyr = str(teksty.get("foto_dyrygentki", "")).lstrip("/")
+_a2, _l2 = bloki.warianty_zdjecia(_dyr, szerokosci=(480, 800), katalog=SP)
+teksty["dyr_srcset"] = _a2.replace('sizes="100vw"', 'sizes="(min-width:900px) 600px, 100vw"')
+teksty["hero_preload_srcset"] = (' imagesrcset="%s" imagesizes="100vw"' % _lista) if _lista else ""
 chor["kadry_glow"] = wczytaj("kadry-glow.json")          # dane techniczne, poza CMS
 s = open(os.path.join(SP, "szablon.html"), encoding="utf-8").read()
 c, dyr, glowy = bloki.chor_js(chor)
@@ -28,7 +35,8 @@ blok = {"CHOR": c, "DYR": dyr, "GLOWY": glowy,
         "GALERIA": bloki.galeria_html(wczytaj("galeria.json")),
         "KALENDARIUM": bloki.kalendarium_html(wczytaj("kalendarium.json")),
         "REPERTUAR": bloki.repertuar_html(wczytaj("repertuar.json")),
-        "NOWINY": bloki.nowiny_html(wczytaj("nowiny.json"))}
+        "NOWINY": bloki.nowiny_html(wczytaj("nowiny.json")),
+        "DANE_STRUKTURALNE": bloki.dane_strukturalne(wczytaj("koncerty.json"), wczytaj("strona.json"))}
 for k, v in blok.items(): s = s.replace("{{%s}}" % k, v)
 for k, v in teksty.items():
     if k.startswith("foto_"): v = str(v).lstrip("/")      # CMS zapisuje /plik.jpg

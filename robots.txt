@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chwdk.netlify.app/sitemap.xml

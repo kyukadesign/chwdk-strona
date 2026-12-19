@@ -2,7 +2,7 @@
   "dyrygentka": {
     "imie": "Aleksandra Kopp",
     "rola": "dyrygentka",
-    "foto": "c-oladyr.png"
+    "foto": "c-oladyr.jpg"
   },
   "chor": [
     {
@@ -19,7 +19,7 @@
     {
       "imie": "Jagoda",
       "glos": "sopran",
-      "foto": "c-jagoda.png",
+      "foto": "c-jagoda.jpg",
       "rot": 1.6,
       "dy": 3,
       "kolor": 1,
@@ -30,7 +30,7 @@
     {
       "imie": "Kasia",
       "glos": "sopran",
-      "foto": "c-kasiam.png",
+      "foto": "c-kasiam.jpg",
       "rot": -1.0,
       "dy": -5,
       "kolor": 2,
@@ -41,7 +41,7 @@
     {
       "imie": "Kasia",
       "glos": "sopran",
-      "foto": "c-kasiaw.png",
+      "foto": "c-kasiaw.jpg",
       "rot": 2.0,
       "dy": 1,
       "kolor": 3,
@@ -52,7 +52,7 @@
     {
       "imie": "Małgosia",
       "glos": "sopran",
-      "foto": "c-malgosia.png",
+      "foto": "c-malgosia.jpg",
       "rot": -1.6,
       "dy": 4,
       "kolor": 0,
@@ -74,7 +74,7 @@
     {
       "imie": "Stella",
       "glos": "sopran",
-      "foto": "c-stella.png",
+      "foto": "c-stella.jpg",
       "rot": -2.0,
       "dy": 2,
       "kolor": 2,
@@ -85,7 +85,7 @@
     {
       "imie": "Agata",
       "glos": "mezzosopran",
-      "foto": "c-agatao.png",
+      "foto": "c-agatao.jpg",
       "rot": 1.2,
       "dy": -4,
       "kolor": 3,
@@ -118,7 +118,7 @@
     {
       "imie": "Dorota",
       "glos": "mezzosopran",
-      "foto": "c-dorota.png",
+      "foto": "c-dorota.jpg",
       "rot": -0.6,
       "dy": 5,
       "kolor": 2,
@@ -129,7 +129,7 @@
     {
       "imie": "Ela",
       "glos": "mezzosopran",
-      "foto": "c-ela.png",
+      "foto": "c-ela.jpg",
       "rot": -2.2,
       "dy": 1,
       "kolor": 0,
@@ -140,7 +140,7 @@
     {
       "imie": "Inka",
       "glos": "mezzosopran",
-      "foto": "c-inka.png",
+      "foto": "c-inka.jpg",
       "rot": 0.6,
       "dy": 3,
       "kolor": 1,
@@ -151,7 +151,7 @@
     {
       "imie": "Magda",
       "glos": "mezzosopran",
-      "foto": "c-magdat.png",
+      "foto": "c-magdat.jpg",
       "rot": -1.0,
       "dy": -2,
       "kolor": 2,
@@ -184,7 +184,7 @@
     {
       "imie": "Basia",
       "glos": "alt",
-      "foto": "c-basia.png",
+      "foto": "c-basia.jpg",
       "rot": 1.0,
       "dy": 1,
       "kolor": 1,
@@ -217,7 +217,7 @@
     {
       "imie": "Kamila",
       "glos": "alt",
-      "foto": "c-kamila.png",
+      "foto": "c-kamila.jpg",
       "rot": -1.0,
       "dy": -3,
       "kolor": 0,
@@ -228,7 +228,7 @@
     {
       "imie": "Karolina",
       "glos": "alt",
-      "foto": "c-karolina.png",
+      "foto": "c-karolina.jpg",
       "rot": -1.4,
       "dy": -3,
       "kolor": 2,
@@ -250,7 +250,7 @@
     {
       "imie": "Ola",
       "glos": "alt",
-      "foto": "c-olan.png",
+      "foto": "c-olan.jpg",
       "rot": -2.0,
       "dy": 2,
       "kolor": 2,

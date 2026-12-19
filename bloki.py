@@ -157,3 +157,118 @@ def nowiny_html(d):
         cz.append('    </div>')
         cz.append('  </article>')
     return "\n".join(cz)
+
+
+def dane_strukturalne(koncerty, strona):
+    """Dane dla wyszukiwarek: zespol i jego przyszle koncerty (schema.org)."""
+    import datetime, json as _json
+    dzis = datetime.date.today()
+    adres = {"@type": "PostalAddress", "addressLocality": "Brwinów",
+             "addressRegion": "mazowieckie", "addressCountry": "PL"}
+    zespol = {
+        "@context": "https://schema.org", "@type": "MusicGroup",
+        "@id": "https://chwdk.netlify.app/#zespol",
+        "name": "Chór Wydartych Domom Kur", "alternateName": "ChWDK",
+        "foundingDate": "2013", "foundingLocation": {"@type": "Place", "name": "Brwinów"},
+        "genre": ["Muzyka chóralna", "Muzyka ludowa", "Kolędy"],
+        "url": "https://chwdk.netlify.app/",
+        "logo": "https://chwdk.netlify.app/a72d95bbba.png",
+        "image": "https://chwdk.netlify.app/og.jpg",
+        "description": strona.get("meta_opis", ""),
+        "address": adres,
+        "sameAs": ["https://www.youtube.com/@chorwydartychdomomkur6706",
+                   "https://www.instagram.com/chorwydartychdomomkur/",
+                   "https://www.facebook.com/chorwydartychdomomkur"],
+    }
+    wydarzenia = []
+    for rok in koncerty.get("lata", []):
+        r = str(rok.get("rok", "")).strip()
+        for k in rok.get("koncerty", []):
+            cz = (k.get("kiedy") or "").strip().rstrip(".").split(".")
+            if len(cz) != 2 or not (cz[0].isdigit() and cz[1].isdigit()):
+                continue                      # termin bez dokladnej daty pomijamy
+            try:
+                data = datetime.date(int(r), int(cz[1]), int(cz[0]))
+            except ValueError:
+                continue
+            if data < dzis:
+                continue                      # tylko przyszle koncerty
+            opis = (k.get("opis") or "").lstrip(" ·").strip()
+            ogon = [c.strip() for c in opis.split("·")][-1]
+            if "—" in ogon:
+                miejsce_txt, nazwa = [c.strip() for c in ogon.split("—", 1)]
+            else:
+                miejsce_txt, nazwa = ogon, ""
+            nazwa = nazwa.split(",")[0].strip()          # sama nazwa, bez godzin i dopiskow
+            nazwa = (nazwa[:1].upper() + nazwa[1:]) if nazwa else "Koncert ChWDK"
+            miasto = miejsce_txt.split(",")[0].strip() or "Brwinów"
+            wydarzenia.append({
+                "@context": "https://schema.org", "@type": "MusicEvent",
+                "name": nazwa[:110] or "Koncert ChWDK",
+                "startDate": data.isoformat(),
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "location": {"@type": "Place", "name": miejsce_txt[:110],
+                             "address": {"@type": "PostalAddress", "addressLocality": miasto,
+                                         "addressCountry": "PL"}},
+                "performer": {"@id": "https://chwdk.netlify.app/#zespol"},
+                "organizer": {"@id": "https://chwdk.netlify.app/#zespol"},
+                "image": "https://chwdk.netlify.app/og.jpg",
+            })
+    kawalki = ['<script type="application/ld+json">%s</script>' % _json.dumps(zespol, ensure_ascii=False)]
+    for w in wydarzenia:
+        kawalki.append('<script type="application/ld+json">%s</script>' % _json.dumps(w, ensure_ascii=False))
+    return "\n".join(kawalki)
+
+
+def warianty_zdjecia(plik, szerokosci=(480, 800, 1200), katalog="."):
+    """Zwraca atrybut srcset, jesli obok pliku leza mniejsze wersje (nazwa-480.jpg itd.).
+    Dzieki temu telefon pobiera mniejsze zdjecie. Gdy wersji nie ma, zwraca pusty tekst,
+    wiec podmiana zdjecia w panelu niczego nie psuje."""
+    import os
+    if not plik or "." not in plik:
+        return "", ""
+    rdzen, roz = plik.rsplit(".", 1)
+    czesci, maks = [], None
+    for w in szerokosci:
+        nazwa = "%s-%d.%s" % (rdzen, w, roz)
+        if os.path.exists(os.path.join(katalog, nazwa)):
+            czesci.append("%s %dw" % (nazwa, w))
+    if not czesci:
+        return "", ""
+    szer_oryginalu = szerokosc_pliku(os.path.join(katalog, plik))
+    if szer_oryginalu:
+        czesci.append("%s %dw" % (plik, szer_oryginalu))
+    srcset = ", ".join(czesci)
+    return (' srcset="%s" sizes="100vw"' % srcset), srcset
+
+
+def szerokosc_pliku(sciezka):
+    """Odczytuje szerokosc zdjecia JPEG lub PNG wprost z pliku."""
+    try:
+        with open(sciezka, "rb") as f:
+            glowa = f.read(2)
+            if glowa == b"\x89P":                      # PNG
+                f.seek(16)
+                import struct
+                return struct.unpack(">I", f.read(4))[0]
+            if glowa != b"\xff\xd8":                   # nie JPEG
+                return None
+            while True:                                 # JPEG: szukamy naglowka ramki
+                b1 = f.read(1)
+                if not b1: return None
+                if b1 != b"\xff": continue
+                znacznik = f.read(1)
+                while znacznik == b"\xff": znacznik = f.read(1)
+                if not znacznik: return None
+                n = znacznik[0]
+                if 0xC0 <= n <= 0xCF and n not in (0xC4, 0xC8, 0xCC):
+                    f.read(3)
+                    import struct
+                    struct.unpack(">H", f.read(2))[0]   # wysokosc
+                    return struct.unpack(">H", f.read(2))[0]
+                import struct
+                dl = struct.unpack(">H", f.read(2))[0]
+                f.seek(dl - 2, 1)
+    except (OSError, struct.error):
+        return None
