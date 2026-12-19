@@ -29,6 +29,39 @@ def chor_js(d):
 def sciezka(x):
     return str(x or "").lstrip("/")
 
+def mniejszy(plik, szerokosc, sizes):
+    """Atrybuty srcset i sizes, jesli obok pliku lezy jego mniejsza wersja.
+    Dzieki temu telefon nie pobiera zdjec w rozmiarze na duzy ekran."""
+    import os
+    plik = sciezka(plik)
+    if not plik:
+        return ""
+    baza, roz = os.path.splitext(plik)
+    maly = "%s-%d%s" % (baza, szerokosc, roz)
+    katalog = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.exists(os.path.join(katalog, maly)):
+        return ""
+    duza = 0
+    try:
+        from struct import unpack
+        with open(os.path.join(katalog, plik), "rb") as f:
+            dane = f.read()
+        i = 2
+        while i < len(dane) - 9:
+            if dane[i] != 0xFF:
+                i += 1
+                continue
+            m = dane[i + 1]
+            if m in (0xC0, 0xC1, 0xC2):
+                duza = unpack(">H", dane[i + 7:i + 9])[0]
+                break
+            i += 2 + unpack(">H", dane[i + 2:i + 4])[0]
+    except Exception:
+        duza = 0
+    if not duza or duza <= szerokosc:
+        return ""
+    return ' srcset="%s %dw, %s %dw" sizes="%s"' % (maly, szerokosc, plik, duza, sizes)
+
 def _koncerty_lista(d):
     """Czyta koncerty z pliku tresci i zwraca dwie listy: przyszle i minione.
     Wydarzenie jest najblizsze do konca swojego dnia. Termin bez dokladnej daty
@@ -139,11 +172,12 @@ def nagrania_html(d):
     cz = []
     for n, f in enumerate(d["filmy"]):
         cz.append('      <li><button type="button" class="pos-poz%s" data-yt="%s" data-tytul="%s" data-miejsce="%s"%s>'
-                  '<span class="pos-poz-min"><img src="yt-%s.jpg" width="720" height="405" alt="" loading="lazy" decoding="async"></span>'
+                  '<span class="pos-poz-min"><img src="yt-%s.jpg" width="720" height="405" alt="" loading="lazy" decoding="async"%s></span>'
                   '<span class="pos-poz-txt"><b>%s</b><span>%s</span></span></button></li>'
                   % (" aktywny" if n == 0 else "", f.get("yt", ""),
                      f.get("tytul", ""), f.get("miejsce", ""),
                      ' aria-current="true"' if n == 0 else "", f.get("yt", ""),
+                     mniejszy("yt-%s.jpg" % f.get("yt", ""), 400, "(min-width:900px) 132px, 30vw"),
                      f.get("tytul", ""), f.get("miejsce", "")))
     return "\n".join(cz)
 
@@ -160,11 +194,13 @@ def galeria_html(d):
                 ukrytych += 1
             cz.append('      <figure class="gl-el%s"><button type="button" class="gl-btn" data-i="%d" data-duze="%s" '
                       'data-opis="%s" data-miejsce="%s" aria-label="Powiększ: %s"><img src="%s" width="%d" height="%d" '
-                      'alt="%s" loading="lazy" decoding="async"><span class="gl-podpis">%s</span></button></figure>'
+                      'alt="%s" loading="lazy" decoding="async"%s><span class="gl-podpis">%s</span></button></figure>'
                       % (" gl-el-reszta" if dalsze else "",
                          i, sciezka(z.get("duzy") or z.get("maly")), z.get("opis", ""), z.get("miejsce", ""), z.get("opis", ""),
                          sciezka(z.get("maly") or z.get("duzy")), int(z.get("w") or 860), int(z.get("h") or 573),
-                         z.get("alt") or z.get("opis", ""), z.get("opis", "")))
+                         z.get("alt") or z.get("opis", ""),
+                         mniejszy(z.get("maly") or z.get("duzy"), 480, "(min-width:900px) 420px, 50vw"),
+                         z.get("opis", "")))
             i += 1
         cz.append('    </div>')
         cz.append('  </div>')
@@ -239,16 +275,19 @@ def nowiny_html(d):
                       else "https://i.ytimg.com/vi/%s/oardefault.jpg" % yt)
             cz.append('    <div class="now-foto now-film"><button type="button" class="now-play" data-yt="%s" '
                       'aria-label="Odtwórz zapowiedź: %s">'
-                      '<img src="%s" alt="" width="1080" height="1920" loading="lazy" decoding="async">'
+                      '<img src="%s" alt="" width="1080" height="1920" loading="lazy" decoding="async"%s>'
                       '<span class="pos-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'
-                      '</button></div>' % (yt, w.get("tytul", ""), zrodlo))
+                      '</button></div>'
+                      % (yt, w.get("tytul", ""), zrodlo,
+                         mniejszy(mini, 540, "(min-width:900px) 259px, 60vw") if mini else ""))
         elif w.get("foto"):
             cz.append('    <div class="now-foto"><button type="button" class="gl-btn now-lupa" '
                       'data-duze="%s" data-opis="%s" data-miejsce="%s" aria-label="Powiększ zdjęcie: %s">'
-                      '<img src="%s" alt="%s" width="1400" height="787" loading="lazy" decoding="async">'
+                      '<img src="%s" alt="%s" width="1400" height="787" loading="lazy" decoding="async"%s>'
                       '</button></div>'
                       % (sciezka(w["foto"]), w.get("tytul", ""), w.get("data", ""), w.get("tytul", ""),
-                         sciezka(w["foto"]), w.get("foto_alt", "")))
+                         sciezka(w["foto"]), w.get("foto_alt", ""),
+                         mniejszy(w["foto"], 800, "(min-width:900px) 620px, 100vw")))
         cz.append('    <div class="now-txt">')
         cz.append('      <p class="now-data">%s</p>' % w.get("data", ""))
         cz.append('      <h3 class="now-tytul">%s</h3>' % w.get("tytul", ""))
@@ -276,8 +315,8 @@ def dane_strukturalne(koncerty, strona):
         "description": strona.get("meta_opis", ""),
         "address": adres,
         "sameAs": ["https://www.youtube.com/@chorwydartychdomomkur6706",
-                   "https://www.instagram.com/chorwydartychdomomkur/",
-                   "https://www.facebook.com/chorwydartychdomomkur"],
+                   "https://www.instagram.com/chorkur/",
+                   "https://www.facebook.com/CHWDK.chorwydartychdomomkur/"],
     }
     wydarzenia = []
     przyszle, _ = _koncerty_lista(koncerty)

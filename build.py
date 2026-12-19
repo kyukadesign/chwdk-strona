@@ -19,6 +19,11 @@ teksty["galeria_lead"] = wczytaj("galeria.json").get("lead", "")
 teksty["nagrania_lead"] = wczytaj("nagrania.json").get("lead", "")
 teksty["nagrania_kanal"] = wczytaj("nagrania.json").get("kanal", "")
 teksty["nagrania_ile"] = str(len(wczytaj("nagrania.json").get("filmy", [])))
+# zdjecia w tresci: telefon ma pobierac mniejsza wersje
+teksty["scena_srcset"] = bloki.mniejszy(teksty.get("foto_scena", ""), 480,
+                                        "(min-width:900px) 520px, 100vw")
+teksty["onas_srcset"] = bloki.mniejszy(teksty.get("foto_o_nas", ""), 480,
+                                       "(min-width:900px) 520px, 100vw")
 teksty.update({"nowiny_eyebrow": wczytaj("nowiny.json").get("eyebrow",""), "nowiny_tytul": wczytaj("nowiny.json").get("tytul","")})
 _hero = str(teksty.get("foto_hero", "")).lstrip("/")
 _atrybut, _lista = bloki.warianty_zdjecia(_hero, katalog=SP)

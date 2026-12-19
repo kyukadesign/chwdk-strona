@@ -1302,7 +1302,7 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
 </section>
 
 <div class="scene-full">
-  <img loading="lazy" decoding="async" width="1000" height="750" src="{{foto_scena}}" alt="Chór w białych koszulach i kwiecistych chustach śpiewa na plenerowej scenie, przed nim dyrygentka">
+  <img loading="lazy" decoding="async" width="1000" height="750" src="{{foto_scena}}"{{scena_srcset}} alt="Chór w białych koszulach i kwiecistych chustach śpiewa na plenerowej scenie, przed nim dyrygentka">
   <div class="scene-overlay">
     <div class="scene-txt">
       <blockquote>{{cytat}}</blockquote>
@@ -1615,7 +1615,7 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
     <div class="body-txt">{{onas_tekst}}
     </div>
   </div>
-  <div class="onas-zdjecie"><img loading="lazy" decoding="async" width="1000" height="750" src="{{foto_o_nas}}" alt="Chórzystki w białych koszulach i kwiecistych chustach stoją na trawniku w ogrodzie, odwrócone do siebie"></div>
+  <div class="onas-zdjecie"><img loading="lazy" decoding="async" width="1000" height="750" src="{{foto_o_nas}}"{{onas_srcset}} alt="Chórzystki w białych koszulach i kwiecistych chustach stoją na trawniku w ogrodzie, odwrócone do siebie"></div>
 </div>
 
 <!-- KALENDARIUM -->
@@ -1805,9 +1805,9 @@ footer{padding-left:var(--bok)!important;padding-right:var(--bok)!important}
   <span class="foot-copy">{{stopka_copy}}</span> Chór Wydartych Domom Kur · Brwinów</span>
   <div class="foot-links">
     <a href="/en/" id="english" hreflang="en" lang="en">English</a>
-    <a href="https://www.instagram.com/chorkur/" target="_blank">Instagram</a>
-    <a href="https://www.facebook.com/CHWDK.chorwydartychdomomkur/" target="_blank">Facebook</a>
-    <a href="https://chortownia.org" target="_blank">Chórtownia</a>
+    <a href="https://www.instagram.com/chorkur/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/CHWDK.chorwydartychdomomkur/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://chortownia.org" target="_blank" rel="noopener">Chórtownia</a>
   </div>
 </footer>
 
@@ -1981,8 +1981,8 @@ async function handleSubmit(e){
       var p=document.createElement('p');
       p.className='konc-pusto'; p.id='konc-pusto';
       p.innerHTML='<strong>Nowe terminy wkr\u00f3tce.</strong> Najszybciej dowiesz si\u0119 o nich na '+
-        '<a href="https://www.facebook.com/chorwydartychdomomkur">Facebooku</a> i '+
-        '<a href="https://www.instagram.com/chorwydartychdomomkur/">Instagramie</a>.';
+        '<a href="https://www.facebook.com/CHWDK.chorwydartychdomomkur/" target="_blank" rel="noopener">Facebooku</a> i '+
+        '<a href="https://www.instagram.com/chorkur/" target="_blank" rel="noopener">Instagramie</a>.';
       przyszle.parentNode.insertBefore(p,przyszle.nextSibling);
     }
     return;
