@@ -9,6 +9,7 @@ on:
       - "szablon.html"
       - "bloki.py"
       - "build.py"
+      - "szablon-podstrona.html"
   workflow_dispatch:
 
 permissions:
@@ -20,14 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Zloz index.html
-        run: python3 build.py index.html
+      - name: Zloz strone i podstrony
+        run: python3 build.py
 
       - name: Zapisz, jesli cos sie zmienilo
         run: |
           git config user.name "Automat ChWDK"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html en/index.html 404.html
           git diff --staged --quiet && echo "Bez zmian" && exit 0
           git commit -m "Automat: przebuduj index.html"
           git push
