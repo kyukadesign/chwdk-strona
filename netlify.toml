@@ -1,6 +1,6 @@
 # Netlify: przed opublikowaniem strony składa index.html z plików tresc-*.json.
 [build]
-  command = "python3 build.py index.html"
+  command = "python3 build.py"
   publish = "."
 
 # przewodnik dla edytujących nie musi być publicznie dostępny

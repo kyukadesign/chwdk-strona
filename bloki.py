@@ -29,45 +29,105 @@ def chor_js(d):
 def sciezka(x):
     return str(x or "").lstrip("/")
 
-def koncerty_html(d):
-    """Dzieli koncerty na najblizsze (rosnaco) i minione (malejaco).
+def _koncerty_lista(d):
+    """Czyta koncerty z pliku tresci i zwraca dwie listy: przyszle i minione.
     Wydarzenie jest najblizsze do konca swojego dnia. Termin bez dokladnej daty
-    (np. "wiosna") trafia na koniec najblizszych."""
+    (np. "wiosna 2027") trafia na koniec najblizszych."""
     import datetime
     dzis = datetime.date.today()
     przyszle, minione = [], []
-    for rok in d["lata"]:
-        r = str(rok.get("rok", "")).strip()
-        for k in rok.get("koncerty", []):
-            kiedy = (k.get("kiedy") or "").strip()
-            czesci = kiedy.rstrip(".").split(".")
-            data = None
-            if len(czesci) == 2 and czesci[0].isdigit() and czesci[1].isdigit():
-                try:
-                    data = datetime.date(int(r), int(czesci[1]), int(czesci[0]))
-                except ValueError:
-                    data = None
-            etykieta = (kiedy + r) if data else ("%s %s" % (kiedy, r)).strip()
-            wpis = (data, etykieta, k.get("opis", ""))
-            if data is None or data >= dzis:
-                przyszle.append(wpis)
-            else:
-                minione.append(wpis)
+    for k in d.get("koncerty", []):
+        surowa = (k.get("data") or "").strip()
+        data = None
+        if surowa:
+            try:
+                data = datetime.date(*[int(c) for c in surowa.split("-")])
+            except (ValueError, TypeError):
+                data = None
+        (przyszle if (data is None or data >= dzis) else minione).append((data, k))
     przyszle.sort(key=lambda w: (w[0] is None, w[0] or datetime.date.max))
     minione.sort(key=lambda w: w[0] or datetime.date.min, reverse=True)
+    return przyszle, minione
 
-    cz = []
-    grupy = [g for g in (("Najbliższe", przyszle), ("Za nami", minione)) if g[1]]
-    for nazwa, lista in grupy:
-        cz.append('      <div class="aktual-date">%s</div>' % nazwa)
-        for nr, (data, etykieta, opis) in enumerate(lista):
-            atr = ' data-data="%s"' % data.isoformat() if data else ""
-            cz.append('      <div class="aktual-miejsce"%s><strong>%s</strong>%s</div>' % (atr, etykieta, opis))
-            if not (nazwa == grupy[-1][0] and nr == len(lista) - 1):
-                cz.append('      <hr class="aktual-sep">')
-    if not przyszle:
-        cz.insert(0, '      <div class="aktual-miejsce"><strong>Nowe terminy wkrótce.</strong></div>')
+
+MIESIACE = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
+            "sierpnia", "wrze\u015bnia", "pa\u017adziernika", "listopada", "grudnia")
+DNI = ("poniedzia\u0142ek", "wtorek", "\u015broda", "czwartek", "pi\u0105tek", "sobota", "niedziela")
+
+
+def _karta_koncertu(data, k):
+    """Jeden koncert: kiedy po lewej, co i gdzie po prawej."""
+    import html as _h
+    e = lambda t: _h.escape(str(t or "").strip())
+    if data:
+        kiedy = ('<span class="konc-dzien">%d</span>'
+                 '<span class="konc-mies">%s %d</span>' % (data.day, MIESIACE[data.month - 1], data.year))
+        drobne = [DNI[data.weekday()]]
+    else:
+        kiedy = '<span class="konc-termin">%s</span>' % e(k.get("termin_opisowy") or "termin wkr\u00f3tce")
+        drobne = []
+    if k.get("godzina"):
+        drobne.append("godz. " + e(k["godzina"]))
+    if drobne:
+        kiedy += '<span class="konc-tydz">%s</span>' % ", ".join(drobne)
+
+    gdzie = " \u00b7 ".join([e(c) for c in (k.get("miejscowosc"), k.get("miejsce")) if (c or "").strip()])
+    tytul = e(k.get("opis"))
+    if k.get("link"):
+        tytul = '<a href="%s" class="konc-link">%s</a>' % (e(k["link"]), tytul)
+    cz = ['    <li class="konc"%s>' % (' data-data="%s"' % data.isoformat() if data else ' data-termin="1"'),
+          '      <div class="konc-kiedy">%s</div>' % kiedy,
+          '      <div class="konc-co">',
+          '        <h3 class="konc-tytul">%s</h3>' % tytul]
+    if gdzie:
+        cz.append('        <p class="konc-gdzie">%s</p>' % gdzie)
+    if k.get("wstep"):
+        cz.append('        <p class="konc-wstep">%s</p>' % e(k["wstep"]))
+    cz += ['      </div>', '    </li>']
     return "\n".join(cz)
+
+
+def koncerty_html(d):
+    """Najblizsze koncerty rosnaco, minione malejaco w rozwijanym bloku."""
+    przyszle, minione = _koncerty_lista(d)
+    cz = ['    <h3 class="aktual-date">Najbli\u017csze</h3>',
+          '    <ol class="konc-lista" id="konc-przyszle">']
+    if przyszle:
+        cz += [_karta_koncertu(data, k) for data, k in przyszle]
+    cz.append('    </ol>')
+    if not przyszle:
+        cz.append('    <p class="konc-pusto" id="konc-pusto"><strong>Nowe terminy wkr\u00f3tce.</strong> '
+                  'Najszybciej dowiesz si\u0119 o nich na '
+                  '<a href="https://www.facebook.com/chorwydartychdomomkur">Facebooku</a> i '
+                  '<a href="https://www.instagram.com/chorwydartychdomomkur/">Instagramie</a>.</p>')
+    if minione:
+        cz += ['    <details class="konc-minione">',
+               '      <summary><span class="aktual-date">Za nami</span></summary>',
+               '      <ol class="konc-lista" id="konc-minione">']
+        cz += [_karta_koncertu(data, k) for data, k in minione]
+        cz += ['      </ol>', '    </details>']
+    return "\n".join(cz)
+
+
+def pasek_koncert(d):
+    """Pasek na pierwszym ekranie: pierwszy przyszly termin, albo nic."""
+    import html as _h
+    przyszle, _ = _koncerty_lista(d)
+    if not przyszle:
+        return ""
+    data, k = przyszle[0]
+    e = lambda t: _h.escape(str(t or "").strip())
+    if data:
+        kiedy = "%d %s" % (data.day, MIESIACE[data.month - 1])
+        atr = ' data-data="%s"' % data.isoformat()
+    else:
+        kiedy = e(k.get("termin_opisowy") or "termin wkr\u00f3tce")
+        atr = ' data-termin="1"'
+    gdzie = ", ".join([e(c) for c in (k.get("miejscowosc"), k.get("miejsce")) if (c or "").strip()])
+    return ('<a class="pasek-konc" id="pasek-konc" href="#aktualnosci"%s>'
+            '<span class="pasek-etykieta">Najbli\u017cszy koncert</span>'
+            '<span class="pasek-tresc"><b>%s</b>%s</span></a>'
+            % (atr, kiedy, (" \u00b7 " + gdzie) if gdzie else ""))
 
 def nagrania_html(d):
     cz = []
@@ -82,16 +142,21 @@ def nagrania_html(d):
     return "\n".join(cz)
 
 def galeria_html(d):
-    cz, i = [], 0
+    """Na start po dwa zdjecia z kazdego albumu; reszta po klknieciu przycisku."""
+    cz, i, ukrytych = [], 0, 0
     for al in d["albumy"]:
         cz.append('  <div class="gl-rozdzial">')
         cz.append('    <div class="gl-etykieta"><h3>%s</h3><span>%s</span></div>' % (al["tytul"], al["podtytul"]))
         cz.append('    <div class="gl-siatka">')
-        for z in al["zdjecia"]:
-            cz.append('      <figure class="gl-el"><button type="button" class="gl-btn" data-i="%d" data-duze="%s" '
+        for nr, z in enumerate(al["zdjecia"]):
+            dalsze = nr >= 2
+            if dalsze:
+                ukrytych += 1
+            cz.append('      <figure class="gl-el%s"><button type="button" class="gl-btn" data-i="%d" data-duze="%s" '
                       'data-opis="%s" data-miejsce="%s" aria-label="Powiększ: %s"><img src="%s" width="%d" height="%d" '
                       'alt="%s" loading="lazy" decoding="async"><span class="gl-podpis">%s</span></button></figure>'
-                      % (i, sciezka(z.get("duzy") or z.get("maly")), z.get("opis", ""), z.get("miejsce", ""), z.get("opis", ""),
+                      % (" gl-el-reszta" if dalsze else "",
+                         i, sciezka(z.get("duzy") or z.get("maly")), z.get("opis", ""), z.get("miejsce", ""), z.get("opis", ""),
                          sciezka(z.get("maly") or z.get("duzy")), int(z.get("w") or 860), int(z.get("h") or 573),
                          z.get("alt") or z.get("opis", ""), z.get("opis", "")))
             i += 1
@@ -99,6 +164,10 @@ def galeria_html(d):
         cz.append('  </div>')
         if al is not d["albumy"][-1]:
             cz.append('')
+    if ukrytych:
+        cz.append('')
+        cz.append('  <button type="button" class="gl-wiecej" id="gl-wiecej">'
+                  'Pokaż wszystkie zdjęcia <span>(jeszcze %d)</span></button>' % ukrytych)
     return "\n".join(cz)
 
 def kalendarium_html(d):
@@ -182,40 +251,35 @@ def dane_strukturalne(koncerty, strona):
                    "https://www.facebook.com/chorwydartychdomomkur"],
     }
     wydarzenia = []
-    for rok in koncerty.get("lata", []):
-        r = str(rok.get("rok", "")).strip()
-        for k in rok.get("koncerty", []):
-            cz = (k.get("kiedy") or "").strip().rstrip(".").split(".")
-            if len(cz) != 2 or not (cz[0].isdigit() and cz[1].isdigit()):
-                continue                      # termin bez dokladnej daty pomijamy
-            try:
-                data = datetime.date(int(r), int(cz[1]), int(cz[0]))
-            except ValueError:
-                continue
-            if data < dzis:
-                continue                      # tylko przyszle koncerty
-            opis = (k.get("opis") or "").lstrip(" ·").strip()
-            ogon = [c.strip() for c in opis.split("·")][-1]
-            if "—" in ogon:
-                miejsce_txt, nazwa = [c.strip() for c in ogon.split("—", 1)]
-            else:
-                miejsce_txt, nazwa = ogon, ""
-            nazwa = nazwa.split(",")[0].strip()          # sama nazwa, bez godzin i dopiskow
-            nazwa = (nazwa[:1].upper() + nazwa[1:]) if nazwa else "Koncert ChWDK"
-            miasto = miejsce_txt.split(",")[0].strip() or "Brwinów"
-            wydarzenia.append({
-                "@context": "https://schema.org", "@type": "MusicEvent",
-                "name": nazwa[:110] or "Koncert ChWDK",
-                "startDate": data.isoformat(),
-                "eventStatus": "https://schema.org/EventScheduled",
-                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                "location": {"@type": "Place", "name": miejsce_txt[:110],
-                             "address": {"@type": "PostalAddress", "addressLocality": miasto,
-                                         "addressCountry": "PL"}},
-                "performer": {"@id": "https://chwdk.netlify.app/#zespol"},
-                "organizer": {"@id": "https://chwdk.netlify.app/#zespol"},
-                "image": "https://chwdk.netlify.app/og.jpg",
-            })
+    przyszle, _ = _koncerty_lista(koncerty)
+    for data, k in przyszle:
+        if not data:
+            continue                      # termin bez dokladnej daty pomijamy
+        nazwa = (k.get("opis") or "").strip() or "Koncert ChWDK"
+        miasto = (k.get("miejscowosc") or "").strip() or "Brwin\u00f3w"
+        miejsce = (k.get("miejsce") or "").strip() or miasto
+        start = data.isoformat()
+        if (k.get("godzina") or "").strip():
+            godz = k["godzina"].split("\u2013")[0].split("-")[0].strip().replace(".", ":")
+            if godz.count(":") == 1:
+                start += "T" + godz
+        wyd = {
+            "@context": "https://schema.org", "@type": "MusicEvent",
+            "name": nazwa, "startDate": start,
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {"@type": "Place", "name": miejsce,
+                         "address": dict(adres, addressLocality=miasto)},
+            "performer": {"@id": "https://chwdk.netlify.app/#zespol"},
+            "organizer": {"@id": "https://chwdk.netlify.app/#zespol"},
+            "image": "https://chwdk.netlify.app/og.jpg",
+        }
+        if (k.get("link") or "").strip():
+            wyd["url"] = k["link"].strip()
+        if "wolny" in (k.get("wstep") or "").lower():
+            wyd["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "PLN",
+                             "availability": "https://schema.org/InStock"}
+        wydarzenia.append(wyd)
     kawalki = ['<script type="application/ld+json">%s</script>' % _json.dumps(zespol, ensure_ascii=False)]
     for w in wydarzenia:
         kawalki.append('<script type="application/ld+json">%s</script>' % _json.dumps(w, ensure_ascii=False))
@@ -273,3 +337,46 @@ def szerokosc_pliku(sciezka):
                 f.seek(dl - 2, 1)
     except (OSError, struct.error):
         return None
+
+
+def strona_en(en, foto_hero):
+    """Tresc podstrony angielskiej: tekst o chorze, fakty i zaproszenie do wspolpracy."""
+    fakty = [
+        ("2024", "Participant · <em>Warsaw Autumn</em> international festival"),
+        ("2020", "Concert · Church of the Assumption of the Virgin Mary, Vilnius"),
+        ("2016", "Silver Award · National Carol Competition, Chełmno"),
+        ("", "Bronze Awards · Rzeszów &amp; Goniądz, plus a special award"),
+    ]
+    wiersze = "\n".join(
+        '        <div class="pod-fakt"><b>%s</b><span>%s</span></div>' % (rok, opis)
+        for rok, opis in fakty)
+    foto = str(foto_hero or "").lstrip("/")
+    obraz = ('    <img class="pod-foto" src="/%s" width="1600" height="1200" loading="lazy" decoding="async"\n'
+             '         alt="A dozen singers in white shirts and red coral necklaces pose in a bright room">\n' % foto) if foto else ""
+    return (
+        '  <p class="eyebrow">%s</p>\n'
+        '  <h1>ChWDK in <em>English</em></h1>\n'
+        '%s'
+        '  <div class="pod-grid">\n'
+        '    <div class="body-txt">%s</div>\n'
+        '    <div>\n'
+        '      <div>\n%s\n      </div>\n'
+        '      <div class="pod-cta">\n'
+        '        <p class="lead">%s</p>\n'
+        '        <p class="sub">%s</p>\n'
+        '        <a href="/#kontakt" class="btn-fill">%s</a>\n'
+        '      </div>\n'
+        '    </div>\n'
+        '  </div>\n'
+        % (en.get("en_eyebrow", ""), obraz, en.get("en_tekst", ""), wiersze,
+           en.get("en_cta_tytul", ""), en.get("en_cta_opis", ""), en.get("en_cta_btn", "")))
+
+
+def strona_404():
+    """Polska strona dla adresu, ktorego nie ma."""
+    return ('  <div class="pod-srodek">\n'
+            '    <img src="/a72d95bbba.png" alt="" width="180" height="163">\n'
+            '    <h1>Ta kura uciekła <em>z grzędy</em></h1>\n'
+            '    <p>Strony, której szukasz, tu nie ma. Może zmieniła adres, a może nigdy jej nie było.</p>\n'
+            '    <a href="/" class="btn-fill">Wróć na stronę główną</a>\n'
+            '  </div>\n')

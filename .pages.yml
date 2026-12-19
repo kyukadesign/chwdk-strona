@@ -14,19 +14,30 @@ content:
       - { name: eyebrow, label: Napis nad tytułem, type: string }
       - { name: tytul, label: Tytuł sekcji, type: string, description: "Można użyć <br> i <em>kursywy</em>" }
       - { name: stopka, label: Dopisek pod listą, type: string }
-      - name: lata
-        label: Lata
+      - name: koncerty
+        label: Koncerty
         type: object
         list: true
         fields:
-          - { name: rok, label: Rok, type: string }
-          - name: koncerty
-            label: Koncerty
-            type: object
-            list: true
-            fields:
-              - { name: kiedy, label: Kiedy, type: string, description: "np. 20.09. albo wiosna" }
-              - { name: opis, label: Gdzie i co, type: string, description: "Zacznij od spacji i kropki, np. ' · Milanówek, Festiwal Sploty'" }
+          - { name: data, label: Data, type: date, options: { format: "yyyy-MM-dd" }, description: "Strona sama ułoży koncerty po dacie i przeniesie minione do „Za nami”" }
+          - { name: termin_opisowy, label: Termin przybliżony, type: string, description: "Wypełnij tylko wtedy, gdy nie ma jeszcze dokładnej daty, np. „wiosna 2027”" }
+          - { name: godzina, label: Godzina, type: string, description: "np. 19.00 albo 12.30–13.30. Można zostawić puste" }
+          - { name: miejscowosc, label: Miejscowość, type: string }
+          - { name: miejsce, label: Miejsce, type: string, description: "np. Biblioteka Publiczna. Można zostawić puste" }
+          - { name: opis, label: Co śpiewamy, type: string, description: "Nazwa koncertu albo krótki opis" }
+          - { name: wstep, label: Wstęp, type: string, description: "np. wstęp wolny. Można zostawić puste" }
+          - { name: link, label: Link do wydarzenia, type: string, description: "Można zostawić puste" }
+
+  - name: dolacz
+    label: Zaśpiewaj z nami
+    type: file
+    path: tresc-dolacz.json
+    format: json
+    fields:
+      - { name: dolacz_eyebrow, label: Napis nad tytułem, type: string }
+      - { name: dolacz_tytul, label: Tytuł sekcji, type: string, description: "Można użyć <em>kursywy</em>" }
+      - { name: dolacz_txt, label: Tekst, type: text, description: "Kiedy i gdzie są próby, dla kogo" }
+      - { name: dolacz_btn, label: Napis na przycisku, type: string }
 
   - name: chor
     label: Skład chóru

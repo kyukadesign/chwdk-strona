@@ -2,48 +2,86 @@
   "eyebrow": "Gdzie występujemy",
   "tytul": "Kalendarz<br><em>koncertów</em>",
   "stopka": "Pod batutą Aleksandry Kopp.",
-  "lata": [
+  "koncerty": [
     {
-      "rok": "2027",
-      "koncerty": [
-        {
-          "kiedy": "16.01.",
-          "opis": " · sobota · Brwinów, Miejska Hala Sportowa — śpiewamy kolędy przed koncertem Pospieszalskich"
-        },
-        {
-          "kiedy": "24.01.",
-          "opis": " · niedziela, godz. 12.30–13.30 · Podkowa Leśna, Pałacyk — koncert kolęd i pastorałek"
-        },
-        {
-          "kiedy": "wiosna",
-          "opis": " · data wkrótce · Podkowa Leśna — spektakl „Posłuchajcie ludzie mojej opowieści”"
-        }
-      ]
+      "data": "2027-01-16",
+      "termin_opisowy": "",
+      "godzina": "",
+      "miejscowosc": "Brwinów",
+      "miejsce": "Miejska Hala Sportowa",
+      "opis": "Śpiewamy kolędy przed koncertem Pospieszalskich",
+      "wstep": "",
+      "link": ""
     },
     {
-      "rok": "2026",
-      "koncerty": [
-        {
-          "kiedy": "21.12.",
-          "opis": " · poniedziałek · Brwinów, Biblioteka Publiczna — Kolędy w bibliotece, otwarta próba, godz. 19.00, wstęp wolny"
-        },
-        {
-          "kiedy": "12.12.",
-          "opis": " · Pruszków, XXVII Przegląd Kolęd i Pastorałek „Śpiewajmy i grajmy Mu”"
-        },
-        {
-          "kiedy": "20.09.",
-          "opis": " · Milanówek, Festiwal Sploty"
-        },
-        {
-          "kiedy": "12.09.",
-          "opis": " · Otrębusy, Festyn „U nas O.K.!”"
-        },
-        {
-          "kiedy": "06.09.",
-          "opis": " · Brwinów, Dni Brwinowa — występ przed Czesławem Mozilem"
-        }
-      ]
+      "data": "2027-01-24",
+      "termin_opisowy": "",
+      "godzina": "12.30–13.30",
+      "miejscowosc": "Podkowa Leśna",
+      "miejsce": "Pałacyk",
+      "opis": "Koncert kolęd i pastorałek",
+      "wstep": "",
+      "link": ""
+    },
+    {
+      "data": "",
+      "termin_opisowy": "wiosna 2027",
+      "godzina": "",
+      "miejscowosc": "Podkowa Leśna",
+      "miejsce": "",
+      "opis": "Spektakl „Posłuchajcie ludzie mojej opowieści”",
+      "wstep": "",
+      "link": ""
+    },
+    {
+      "data": "2026-12-21",
+      "termin_opisowy": "",
+      "godzina": "19.00",
+      "miejscowosc": "Brwinów",
+      "miejsce": "Biblioteka Publiczna",
+      "opis": "Kolędy w bibliotece, otwarta próba",
+      "wstep": "wstęp wolny",
+      "link": ""
+    },
+    {
+      "data": "2026-12-12",
+      "termin_opisowy": "",
+      "godzina": "",
+      "miejscowosc": "Pruszków",
+      "miejsce": "",
+      "opis": "XXVII Przegląd Kolęd i Pastorałek „Śpiewajmy i grajmy Mu”",
+      "wstep": "",
+      "link": ""
+    },
+    {
+      "data": "2026-09-20",
+      "termin_opisowy": "",
+      "godzina": "",
+      "miejscowosc": "Milanówek",
+      "miejsce": "",
+      "opis": "Festiwal Sploty",
+      "wstep": "",
+      "link": ""
+    },
+    {
+      "data": "2026-09-12",
+      "termin_opisowy": "",
+      "godzina": "",
+      "miejscowosc": "Otrębusy",
+      "miejsce": "",
+      "opis": "Festyn „U nas O.K.!”",
+      "wstep": "",
+      "link": ""
+    },
+    {
+      "data": "2026-09-06",
+      "termin_opisowy": "",
+      "godzina": "",
+      "miejscowosc": "Brwinów",
+      "miejsce": "Dni Brwinowa",
+      "opis": "Występ przed Czesławem Mozilem",
+      "wstep": "",
+      "link": ""
     }
   ]
 }
