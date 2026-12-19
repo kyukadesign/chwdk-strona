@@ -1,34 +1,33 @@
 {
-  "eyebrow": "Repertuar",
   "tytul": "Co śpiewamy",
   "karty": [
     {
-      "nr": "&hearts;",
+      "ikona": "pisanka",
       "nazwa": "Muzyka ludowa",
       "opis": "Pieśni z różnych stron Polski i muzyka słowiańska. Po góralsku też, na przykład „Idzie dysc”."
     },
     {
-      "nr": "&hearts;",
+      "ikona": "nuta",
       "nazwa": "Piosenki warszawskie",
       "opis": "Przedwojenna Warszawa: trochę tęsknoty, dużo serca."
     },
     {
-      "nr": "&hearts;",
+      "ikona": "scena",
       "nazwa": "Musical i film",
       "opis": "Znane melodie w chóralnych aranżacjach."
     },
     {
-      "nr": "&hearts;",
+      "ikona": "gwiazda",
       "nazwa": "Kolędy i pastorałki",
       "opis": "Od tych, które zna każdy, po takie, które rzadko się słyszy."
     },
     {
-      "nr": "&hearts;",
+      "ikona": "fala",
       "nazwa": "Muzyka współczesna",
       "opis": "W 2024 roku śpiewałyśmy na Warszawskiej Jesieni. Lubimy próbować nowych rzeczy."
     },
     {
-      "nr": "&hearts;",
+      "ikona": "choragiew",
       "nazwa": "Pieśni patriotyczne",
       "opis": "Śpiewamy je z powagą, kiedy wymaga tego okazja."
     }

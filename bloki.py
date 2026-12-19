@@ -55,8 +55,13 @@ MIESIACE = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca
 DNI = ("poniedzia\u0142ek", "wtorek", "\u015broda", "czwartek", "pi\u0105tek", "sobota", "niedziela")
 
 
-def _karta_koncertu(data, k):
-    """Jeden koncert: kiedy po lewej, co i gdzie po prawej."""
+GRZEBIEN = ('<svg class="konc-grzebien" viewBox="0 0 32 15" aria-hidden="true">'
+            '<path d="M2 15 L7 2 L12 10 L17 1 L22 9 L27 3 L31 15 Z"/></svg>')
+
+
+def _karta_koncertu(data, k, pierwszy=False):
+    """Jeden koncert: kiedy po lewej, co i gdzie po prawej.
+    Najblizszy dostaje grzebien i mocniejsza kreske."""
     import html as _h
     e = lambda t: _h.escape(str(t or "").strip())
     if data:
@@ -75,8 +80,9 @@ def _karta_koncertu(data, k):
     tytul = e(k.get("opis"))
     if k.get("link"):
         tytul = '<a href="%s" class="konc-link">%s</a>' % (e(k["link"]), tytul)
-    cz = ['    <li class="konc"%s>' % (' data-data="%s"' % data.isoformat() if data else ' data-termin="1"'),
-          '      <div class="konc-kiedy">%s</div>' % kiedy,
+    cz = ['    <li class="konc%s"%s>' % (" konc-najblizszy" if pierwszy else "",
+                                           ' data-data="%s"' % data.isoformat() if data else ' data-termin="1"'),
+          '      <div class="konc-kiedy">%s%s</div>' % (GRZEBIEN if pierwszy else "", kiedy),
           '      <div class="konc-co">',
           '        <h3 class="konc-tytul">%s</h3>' % tytul]
     if gdzie:
@@ -93,7 +99,7 @@ def koncerty_html(d):
     cz = ['    <h3 class="aktual-date">Najbli\u017csze</h3>',
           '    <ol class="konc-lista" id="konc-przyszle">']
     if przyszle:
-        cz += [_karta_koncertu(data, k) for data, k in przyszle]
+        cz += [_karta_koncertu(data, k, pierwszy=(n == 0)) for n, (data, k) in enumerate(przyszle)]
     cz.append('    </ol>')
     if not przyszle:
         cz.append('    <p class="konc-pusto" id="konc-pusto"><strong>Nowe terminy wkr\u00f3tce.</strong> '
@@ -171,34 +177,55 @@ def galeria_html(d):
     return "\n".join(cz)
 
 def kalendarium_html(d):
+    """Os czasu: rok, kropka i opis. Wyglad w CSS, nie w atrybutach."""
+    import html as _h
     cz = []
     for n, w in enumerate(d["wpisy"]):
         ost = n == len(d["wpisy"]) - 1
-        duza, wyr, rok = w.get("duza_kropka", False), w.get("wyroznione", True), w.get("rok", "")
-        rok_st = 'min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:%dpx%s' % (
-            2 if duza else 4, ';letter-spacing:.06em' if rok else '')
-        if duza:
-            kropka = ('<div style="width:14px;height:14px;border-radius:50%;background:var(--roz);margin-top:2px;'
-                      'margin-right:22px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px rgba(232,23,93,.2)"></div>')
-        elif wyr:
-            kropka = ('<div style="width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:4px;'
-                      'margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>')
-        else:
-            kropka = ('<div style="width:10px;height:10px;border-radius:50%;background:#1f1f1f;border:1px solid #2a2a2a;'
-                      'margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>')
-        cz.append('    <div style="display:flex;gap:0;align-items:flex-start%s">' % ("" if ost else ";padding-bottom:40px"))
-        cz.append('      <div style="%s">%s</div>' % (rok_st, rok))
-        cz.append('      ' + kropka)
-        cz.append('      <div><h3 style="font-family:\'Cormorant Garamond\',serif;font-size:18px;font-weight:600;color:#fff;'
-                  'margin-bottom:5px">%s</h3><p style="font-size:13px;color:#555;line-height:1.7">%s</p></div>' % (w.get("tytul", ""), w.get("opis", "")))
+        duza, wyr = w.get("duza_kropka", False), w.get("wyroznione", True)
+        klasa_kropki = "kal-dot" + (" kal-dot-teraz" if duza else ("" if wyr else " kal-dot-cicha"))
+        cz.append('    <div class="kal-item%s">' % ("" if not ost else " kal-item-ost"))
+        cz.append('      <div class="kal-rok">%s</div>' % _h.escape(str(w.get("rok", ""))))
+        cz.append('      <div class="%s"></div>' % klasa_kropki)
+        cz.append('      <div class="kal-txt"><h3>%s</h3><p>%s</p></div>'
+                  % (w.get("tytul", ""), w.get("opis", "")))
         cz.append('    </div>')
-        cz.append('')
     return "\n".join(cz)
 
-def repertuar_html(d):
-    return "\n".join('    <div class="rep-item"><div class="rep-nr">%s</div><h3 class="rep-name">%s</h3>'
-                     '<div class="rep-desc">%s</div></div>' % (k.get("nr", ""), k.get("nazwa", ""), k.get("opis", "")) for k in d["karty"])
+IKONY_REPERTUAR = {
+    # rysowane ta sama kreska co grzebienie w kurniku: prosty ksztalt, bez cieni
+    # pisanka: jajko z dwoma paskami — ludowe i kurze zarazem
+    "pisanka":  "M16 2.5 C22 2.5 27 10.5 27 18 C27 24.3 22 29.5 16 29.5 C10 29.5 5 24.3 5 18 "
+                "C5 10.5 10 2.5 16 2.5 Z M6.2 14.5 L25.8 14.5 M5.3 20.5 L26.7 20.5",
+    "nuta":     "M13 24 a4 3.4 0 1 0 0.2 -0.2 Z M17 23 L17 7 L27 4 L27 19",
+    "scena":    "M16 3 L19.6 12 L29 12 L21.4 17.6 L24.4 27 L16 21.4 L7.6 27 L10.6 17.6 L3 12 L12.4 12 Z",
+    "gwiazda":  "M16 2 L18.4 11.6 L28 14 L18.4 16.4 L16 30 L13.6 16.4 L4 14 L13.6 11.6 Z",
+    "fala":     "M2 16 L7 7 L11 22 L16 5 L21 24 L25 10 L30 16",
+    "choragiew":"M8 29 L8 3 M8 4 L27 8 L8 14 Z",
+}
+IKONY_PELNE = ("scena", "gwiazda", "choragiew")      # rysunki wypelnione kolorem
 
+
+def _ikona_repertuaru(nazwa):
+    """Znak nurtu: prosty rysunek, kolor bierze sie ze stylu."""
+    sciezka_d = IKONY_REPERTUAR.get(nazwa)
+    if not sciezka_d:
+        return ""
+    pelna = " rep-ikona-pelna" if nazwa in IKONY_PELNE else ""
+    return ('<svg class="rep-ikona%s" viewBox="0 0 32 32" aria-hidden="true">'
+            '<path d="%s"/></svg>' % (pelna, sciezka_d))
+
+
+def repertuar_html(d):
+    """Karty nurtow repertuaru, kazda z wlasnym znakiem."""
+    domyslne = ("pisanka", "nuta", "scena", "gwiazda", "fala", "choragiew")
+    cz = []
+    for n, k in enumerate(d["karty"]):
+        ikona = (k.get("ikona") or "").strip() or (domyslne[n] if n < len(domyslne) else "kwiat")
+        cz.append('    <div class="rep-item"><div class="rep-nr">%s</div><h3 class="rep-name">%s</h3>'
+                  '<div class="rep-desc">%s</div></div>'
+                  % (_ikona_repertuaru(ikona), k.get("nazwa", ""), k.get("opis", "")))
+    return "\n".join(cz)
 
 def nowiny_html(d):
     cz = []

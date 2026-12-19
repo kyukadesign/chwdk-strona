@@ -1,6 +1,6 @@
 {
   "eyebrow": "Gdzie występujemy",
-  "tytul": "Kalendarz<br><em>koncertów</em>",
+  "tytul": "Kalendarz<br>koncertów",
   "stopka": "Pod batutą Aleksandry Kopp.",
   "koncerty": [
     {
@@ -39,7 +39,7 @@
       "godzina": "19.00",
       "miejscowosc": "Brwinów",
       "miejsce": "Biblioteka Publiczna",
-      "opis": "Kolędy w bibliotece, próba otwarta",
+      "opis": "Kolędy w bibliotece, otwarta próba",
       "wstep": "wstęp wolny",
       "link": ""
     },
