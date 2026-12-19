@@ -80,6 +80,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .nav-links{list-style:none;display:flex;gap:28px}
 .nav-links a{text-decoration:none;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);transition:color .2s;}
 .nav-links a:hover{color:var(--roz)}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--por);outline-offset:2px}
+.do-tresci{position:fixed;left:-9999px;top:0;z-index:400;background:var(--dark);color:#fff;padding:14px 20px;font-family:'Syne',sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;text-decoration:none;border-radius:0 0 4px 0}
+.do-tresci:focus{left:0}
+.do-tresci:focus-visible{outline:3px solid var(--por);outline-offset:2px}
 .nav-burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;
   min-width:44px;min-height:44px;padding:10px;border:0;background:none}
 .nav-burger:focus-visible{outline:3px solid var(--roz-tekst);outline-offset:2px}
@@ -283,7 +287,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .rep-nr{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:400;line-height:1;
   color:var(--roz);opacity:1;margin-bottom:14px;letter-spacing:-.02em}
 .rep-item:hover .rep-nr{opacity:1;transition:opacity .3s}
-.rep-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px}
+.rep-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px;margin-top:0;color:inherit;letter-spacing:normal;line-height:inherit}
 .rep-desc{font-size:13px;color:var(--mid);line-height:1.7}
 
 /* AKTUALNOŚCI */
@@ -320,6 +324,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:68px;d
 .pole label{display:block;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--szary-ciemne);margin-bottom:6px}
 .pole input,.pole select,.pole textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid #1f1f1f;color:#ddd;padding:11px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;appearance:none}
 .pole input:focus,.pole select:focus,.pole textarea:focus{border-color:var(--roz);background:rgba(232,23,93,.04)}
+.pole input:focus-visible,.pole select:focus-visible,.pole textarea:focus-visible{outline:3px solid var(--por);outline-offset:2px}
 .pole input::placeholder,.pole textarea::placeholder{color:#333}
 .pole select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 .pole select option{background:#1a1a1a;color:#ddd}
@@ -450,7 +455,10 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 </head>
 <body>
 
-<nav>
+<a href="#tresc" class="do-tresci">Przejdź do treści</a>
+
+<header>
+<nav aria-label="Główne">
   <a href="#" class="logo"><img fetchpriority="high" decoding="async" width="600" height="544" src="a72d95bbba.png" alt="" class="logo-kura">ChWDK</a>
   <ul class="nav-links"><li><a href="#grzeda">Zespół</a></li><li><a href="#reportaz">Posłuchaj</a></li><li><a href="#aktualnosci">Koncerty</a></li><li><a href="#o-nas">Historia</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#english">EN</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
   <button type="button" class="nav-burger" id="burger" onclick="toggleMenu()"
@@ -469,12 +477,15 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <a href="#english" onclick="toggleMenu()">EN</a>
   <a href="#kontakt" onclick="toggleMenu()">Kontakt</a>
 </div>
+</header>
+
+<main id="tresc">
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-panel">
     <img loading="lazy" decoding="async" width="600" height="544" class="hero-kura-bg" src="a72d95bbba.png" alt="">
-    <img fetchpriority="high" decoding="async" width="600" height="544" class="hero-kura-accent" src="a72d95bbba.png" alt="Logo ChWDK">
+    <img fetchpriority="high" decoding="async" width="600" height="544" class="hero-kura-accent" src="a72d95bbba.png" alt="">
     <p class="hero-tag">Kobiecy chór z Brwinowa</p>
     <h1 class="hero-title">Chór Wydartych <em>Domom Kur</em></h1>
     <p class="hero-opis">Góralskie pieśni, warszawskie piosenki, kolędy i muzyka współczesna. Śpiewamy od 2013 roku i nie zamierzamy przestać.</p>
@@ -484,7 +495,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     </div>
   </div>
   <div class="hero-photo">
-    <img fetchpriority="high" decoding="async" width="1600" height="1200" src="hero-zespol.jpg" srcset="hero-zespol-480.jpg 480w, hero-zespol-800.jpg 800w, hero-zespol-1200.jpg 1200w, hero-zespol.jpg 1700w" sizes="100vw" alt="Chór Wydartych Domom Kur">
+    <img fetchpriority="high" decoding="async" width="1600" height="1200" src="hero-zespol.jpg" srcset="hero-zespol-480.jpg 480w, hero-zespol-800.jpg 800w, hero-zespol-1200.jpg 1200w, hero-zespol.jpg 1700w" sizes="100vw" alt="Kilkanaście chórzystek w białych koszulach i czerwonych koralach pozuje w jasnym pokoju — część siedzi na kanapie, część na podłodze">
   </div>
 </section>
 
@@ -580,7 +591,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   transition:opacity .32s ease}
 .grz-scena:hover .kura{opacity:.3}
 .grz-scena:hover .kura:hover{opacity:1}
-.kura:focus{opacity:1;outline:none}
+.kura:focus{opacity:1}
 .kura:hover,.kura:focus-visible{z-index:9}
 
 .kura-fig{position:relative;height:var(--h);
@@ -680,6 +691,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 @keyframes grzSun{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(7px);opacity:1}}
 
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   .kura-fig,.kura figcaption,.kura-papier,.kura{transition:none}
   .kura:hover .kura-fig,.kura:focus-visible .kura-fig{
     transform:rotate(var(--rot)) scale(var(--skala))}
@@ -1006,7 +1018,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 <section class="dyr-wrap" id="dyrygentka">
   <div class="dyr-grid">
     <div class="dyr-foto">
-      <img loading="lazy" decoding="async" width="525" height="700" src="dyrygentka.jpg" srcset="dyrygentka-480.jpg 480w, dyrygentka-800.jpg 800w, dyrygentka.jpg 1200w" sizes="(min-width:900px) 600px, 100vw" alt="Aleksandra Kopp">
+      <img loading="lazy" decoding="async" width="525" height="700" src="dyrygentka.jpg" srcset="dyrygentka-480.jpg 480w, dyrygentka-800.jpg 800w, dyrygentka.jpg 1200w" sizes="(min-width:900px) 600px, 100vw" alt="Aleksandra Kopp w lnianej narzutce i czerwonych koralach stoi w oranżerii pośród roślin, ze splecionymi dłońmi, patrząc w okno">
     </div>
     <div class="dyr-tekst">
       <p class="eyebrow">Za pulpitem</p>
@@ -1241,7 +1253,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 </section>
 
 <div class="scene-full">
-  <img loading="lazy" decoding="async" width="1000" height="750" src="5ede44abce.jpg" alt="ChWDK na scenie">
+  <img loading="lazy" decoding="async" width="1000" height="750" src="5ede44abce.jpg" alt="Chór w białych koszulach i kwiecistych chustach śpiewa na plenerowej scenie, przed nim dyrygentka">
   <div class="scene-overlay">
     <div class="scene-txt">
       <blockquote>„Chcemy śpiewać<br>w nowych miejscach”.</blockquote>
@@ -1259,7 +1271,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div class="body-txt"><p>Zaczęło się w 2013 roku w Ośrodku Kultury „Okej” w Brwinowie. Od tamtej pory śpiewałyśmy w okolicy, w kraju i w Wilnie, a w 2024 roku na Warszawskiej Jesieni.</p>
     </div>
   </div>
-  <div class="onas-zdjecie"><img loading="lazy" decoding="async" width="1000" height="750" src="95d68cfd43.jpg" alt="Chór ChWDK"></div>
+  <div class="onas-zdjecie"><img loading="lazy" decoding="async" width="1000" height="750" src="95d68cfd43.jpg" alt="Chórzystki w białych koszulach i kwiecistych chustach stoją na trawniku w ogrodzie, odwrócone do siebie"></div>
 </div>
 
 <!-- KALENDARIUM -->
@@ -1275,43 +1287,43 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px;letter-spacing:.06em">2013</div>
       <div style="width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Założenie chóru</p><p style="font-size:13px;color:#555;line-height:1.7">Założycielką chóru jest <strong style="color:#fff">Anna Sobczak</strong>, ówczesna dyrektorka Ośrodka Kultury „Okej” w Brwinowie. Nazwę „Chór Wydartych Domom Kur” wymyśliła współzałożycielka <strong style="color:#fff">Anna Żaczek-Siwczuk</strong>. Pierwszą dyrygentką zostaje Aleksandra Kopp, związana wówczas z Zespołem „Mazowsze”.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Założenie chóru</h3><p style="font-size:13px;color:#555;line-height:1.7">Założycielką chóru jest <strong style="color:#fff">Anna Sobczak</strong>, ówczesna dyrektorka Ośrodka Kultury „Okej” w Brwinowie. Nazwę „Chór Wydartych Domom Kur” wymyśliła współzałożycielka <strong style="color:#fff">Anna Żaczek-Siwczuk</strong>. Pierwszą dyrygentką zostaje Aleksandra Kopp, związana wówczas z Zespołem „Mazowsze”.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px;letter-spacing:.06em">2016</div>
       <div style="width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Pierwsze nagrody ogólnopolskie</p><p style="font-size:13px;color:#555;line-height:1.7">Srebrne Pasmo w Chełmnie. Brązowe Pasmo w Rzeszowie i Goniądzu z nagrodą Dyrektora Parku Biebrzańskiego. Wyróżnienie w Pruszkowie.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Pierwsze nagrody ogólnopolskie</h3><p style="font-size:13px;color:#555;line-height:1.7">Srebrne Pasmo w Chełmnie. Brązowe Pasmo w Rzeszowie i Goniądzu z nagrodą Dyrektora Parku Biebrzańskiego. Wyróżnienie w Pruszkowie.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px"></div>
       <div style="width:10px;height:10px;border-radius:50%;background:#1f1f1f;border:1px solid #2a2a2a;margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Michał Haber</p><p style="font-size:13px;color:#555;line-height:1.7">Wieloletni śpiewak i tancerz Państwowego Zespołu Ludowego Pieśni i Tańca „Mazowsze”, kierownik chórów w Brwinowie i Warszawie, przejmuje prowadzenie.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Michał Haber</h3><p style="font-size:13px;color:#555;line-height:1.7">Wieloletni śpiewak i tancerz Państwowego Zespołu Ludowego Pieśni i Tańca „Mazowsze”, kierownik chórów w Brwinowie i Warszawie, przejmuje prowadzenie.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px;letter-spacing:.06em">2020</div>
       <div style="width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Wilno</p><p style="font-size:13px;color:#555;line-height:1.7">Pierwszy zagraniczny koncert — repertuar kolędowy w barokowym Kościele Wniebowzięcia NMP w Wilnie.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Wilno</h3><p style="font-size:13px;color:#555;line-height:1.7">Pierwszy zagraniczny koncert — repertuar kolędowy w barokowym Kościele Wniebowzięcia NMP w Wilnie.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px"></div>
       <div style="width:10px;height:10px;border-radius:50%;background:#1f1f1f;border:1px solid #2a2a2a;margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Artur Małecki</p><p style="font-size:13px;color:#555;line-height:1.7">Za pulpitem staje dyrygent chóru Reprezentacyjnego Zespołu Artystycznego Wojska Polskiego.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Artur Małecki</h3><p style="font-size:13px;color:#555;line-height:1.7">Za pulpitem staje dyrygent chóru Reprezentacyjnego Zespołu Artystycznego Wojska Polskiego.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start;padding-bottom:40px">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:4px;letter-spacing:.06em">2024</div>
       <div style="width:10px;height:10px;border-radius:50%;background:var(--roz);margin-top:4px;margin-right:24px;flex-shrink:0;position:relative;z-index:1"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Warszawska Jesień</p><p style="font-size:13px;color:#555;line-height:1.7">Udział w spektaklu „Pieśni codzienności — nigunim”. ChWDK wspiera akcję „Muzyka – wsparcie osób w depresji” organizowaną przez Fundację Chórtownia.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Warszawska Jesień</h3><p style="font-size:13px;color:#555;line-height:1.7">Udział w spektaklu „Pieśni codzienności — nigunim”. ChWDK wspiera akcję „Muzyka – wsparcie osób w depresji” organizowaną przez Fundację Chórtownia.</p></div>
     </div>
 
     <div style="display:flex;gap:0;align-items:flex-start">
       <div style="min-width:72px;font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--roz-ciemne);padding-top:2px;letter-spacing:.06em">2026</div>
       <div style="width:14px;height:14px;border-radius:50%;background:var(--roz);margin-top:2px;margin-right:22px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px rgba(232,23,93,.2)"></div>
-      <div><p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Aleksandra Kopp wraca</p><p style="font-size:13px;color:#555;line-height:1.7">Aleksandra Kopp znów staje za pulpitem. Śpiewamy dalej.</p></div>
+      <div><h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px">Aleksandra Kopp wraca</h3><p style="font-size:13px;color:#555;line-height:1.7">Aleksandra Kopp znów staje za pulpitem. Śpiewamy dalej.</p></div>
     </div>
 
     
@@ -1335,41 +1347,41 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   </div>
 
   <div class="gl-rozdzial">
-    <p class="gl-etykieta"><b>Festyn w Otrębusach</b><span>12 września 2026</span></p>
+    <div class="gl-etykieta"><h3>Festyn w Otrębusach</h3><span>12 września 2026</span></div>
     <div class="gl-siatka">
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="0" data-duze="gal-ot01-d.jpg" data-opis="Występ na scenie festynu" data-miejsce="Otrębusy · 12 września 2026" aria-label="Powiększ: Występ na scenie festynu"><img src="gal-ot01.jpg" width="860" height="573" alt="Występ na scenie festynu" loading="lazy" decoding="async"><span class="gl-podpis">Występ na scenie festynu</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="1" data-duze="gal-ot02-d.jpg" data-opis="W trakcie śpiewania" data-miejsce="Otrębusy · 12 września 2026" aria-label="Powiększ: W trakcie śpiewania"><img src="gal-ot02.jpg" width="860" height="573" alt="W trakcie śpiewania" loading="lazy" decoding="async"><span class="gl-podpis">W trakcie śpiewania</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="2" data-duze="gal-ot05-d.jpg" data-opis="Przy mikrofonach" data-miejsce="Otrębusy · 12 września 2026" aria-label="Powiększ: Przy mikrofonach"><img src="gal-ot05.jpg" width="860" height="573" alt="Przy mikrofonach" loading="lazy" decoding="async"><span class="gl-podpis">Przy mikrofonach</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="0" data-duze="gal-ot01-d.jpg" data-opis="Występ na scenie festynu" data-miejsce="Otrębusy · 12 września 2026" aria-label="Powiększ: Występ na scenie festynu"><img src="gal-ot01.jpg" width="860" height="573" alt="Osiem chórzystek w białych koszulach, czerwonych koralach i kwiecistych chustach na biodrach śpiewa na scenie festynu, za nimi kolorowy napis „Festyn”" loading="lazy" decoding="async"><span class="gl-podpis">Występ na scenie festynu</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="1" data-duze="gal-ot02-d.jpg" data-opis="W trakcie śpiewania" data-miejsce="Otrębusy · 12 września 2026" aria-label="Powiększ: W trakcie śpiewania"><img src="gal-ot02.jpg" width="860" height="573" alt="Zbliżenie na śpiewające chórzystki w białych koszulach i czerwonych koralach, na pierwszym planie mikrofon" loading="lazy" decoding="async"><span class="gl-podpis">W trakcie śpiewania</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="2" data-duze="gal-ot05-d.jpg" data-opis="Przy mikrofonach" data-miejsce="Otrębusy · 12 września 2026" aria-label="Powiększ: Przy mikrofonach"><img src="gal-ot05.jpg" width="860" height="573" alt="Chórzystki śpiewają na scenie festynu, wśród nich dziewczynka w czerwonych koralach" loading="lazy" decoding="async"><span class="gl-podpis">Przy mikrofonach</span></button></figure>
     </div>
   </div>
 
   <div class="gl-rozdzial">
-    <p class="gl-etykieta"><b>Dni Brwinowa</b><span>6 września 2026</span></p>
+    <div class="gl-etykieta"><h3>Dni Brwinowa</h3><span>6 września 2026</span></div>
     <div class="gl-siatka">
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="3" data-duze="gal-m01-d.jpg" data-opis="Chór na scenie" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: Chór na scenie"><img src="gal-m01.jpg" width="860" height="860" alt="Chór na scenie" loading="lazy" decoding="async"><span class="gl-podpis">Chór na scenie</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="4" data-duze="gal-m03-d.jpg" data-opis="W trakcie występu" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: W trakcie występu"><img src="gal-m03.jpg" width="860" height="860" alt="W trakcie występu" loading="lazy" decoding="async"><span class="gl-podpis">W trakcie występu</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="5" data-duze="gal-m04-d.jpg" data-opis="Chór pod batutą dyrygentki" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: Chór pod batutą dyrygentki"><img src="gal-m04.jpg" width="860" height="860" alt="Chór pod batutą dyrygentki" loading="lazy" decoding="async"><span class="gl-podpis">Chór pod batutą dyrygentki</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="6" data-duze="gal-m05-d.jpg" data-opis="Selfie Czesława Mozila z chórem" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: Selfie Czesława Mozila z chórem"><img src="gal-m05.jpg" width="625" height="860" alt="Selfie Czesława Mozila z chórem" loading="lazy" decoding="async"><span class="gl-podpis">Selfie Czesława Mozila z chórem</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="3" data-duze="gal-m01-d.jpg" data-opis="Chór na scenie" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: Chór na scenie"><img src="gal-m01.jpg" width="860" height="860" alt="Chór w białych koszulach i czerwonych apaszkach śpiewa na zadaszonej scenie, niektóre chórzystki trzymają czerwone wachlarze" loading="lazy" decoding="async"><span class="gl-podpis">Chór na scenie</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="4" data-duze="gal-m03-d.jpg" data-opis="W trakcie występu" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: W trakcie występu"><img src="gal-m03.jpg" width="860" height="860" alt="Chórzystki śpiewają z czarnych teczek z nutami, z lewej widoczna wyciągnięta ręka dyrygentki" loading="lazy" decoding="async"><span class="gl-podpis">W trakcie występu</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="5" data-duze="gal-m04-d.jpg" data-opis="Chór pod batutą dyrygentki" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: Chór pod batutą dyrygentki"><img src="gal-m04.jpg" width="860" height="860" alt="Dyrygentka w zielonej kurtce dyryguje chórem na scenie, z lewej gitarzysta" loading="lazy" decoding="async"><span class="gl-podpis">Chór pod batutą dyrygentki</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="6" data-duze="gal-m05-d.jpg" data-opis="Selfie Czesława Mozila z chórem" data-miejsce="Dni Brwinowa · 6 września 2026" aria-label="Powiększ: Selfie Czesława Mozila z chórem"><img src="gal-m05.jpg" width="625" height="860" alt="Czesław Mozil robi sobie selfie, za nim pozuje chór z wachlarzami" loading="lazy" decoding="async"><span class="gl-podpis">Selfie Czesława Mozila z chórem</span></button></figure>
     </div>
   </div>
 
   <div class="gl-rozdzial">
-    <p class="gl-etykieta"><b>Dni Piastowa</b><span>9 maja 2026</span></p>
+    <div class="gl-etykieta"><h3>Dni Piastowa</h3><span>9 maja 2026</span></div>
     <div class="gl-siatka">
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="7" data-duze="gal-p01-d.jpg" data-opis="Chór na scenie, Dni Piastowa" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Chór na scenie, Dni Piastowa"><img src="gal-p01.jpg" width="860" height="645" alt="Chór na scenie, Dni Piastowa" loading="lazy" decoding="async"><span class="gl-podpis">Chór na scenie, Dni Piastowa</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="8" data-duze="gal-p03-d.jpg" data-opis="Występ z zespołem" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Występ z zespołem"><img src="gal-p03.jpg" width="860" height="645" alt="Występ z zespołem" loading="lazy" decoding="async"><span class="gl-podpis">Występ z zespołem</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="9" data-duze="gal-p05-d.jpg" data-opis="Śpiew przy mikrofonach" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Śpiew przy mikrofonach"><img src="gal-p05.jpg" width="860" height="645" alt="Śpiew przy mikrofonach" loading="lazy" decoding="async"><span class="gl-podpis">Śpiew przy mikrofonach</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="10" data-duze="gal-p07-d.jpg" data-opis="Wieczorny koncert" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Wieczorny koncert"><img src="gal-p07.jpg" width="860" height="645" alt="Wieczorny koncert" loading="lazy" decoding="async"><span class="gl-podpis">Wieczorny koncert</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="7" data-duze="gal-p01-d.jpg" data-opis="Chór na scenie, Dni Piastowa" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Chór na scenie, Dni Piastowa"><img src="gal-p01.jpg" width="860" height="645" alt="Chór stoi w rzędzie na dużej scenie plenerowej, nad nimi baner Miejskiego Ośrodka Kultury" loading="lazy" decoding="async"><span class="gl-podpis">Chór na scenie, Dni Piastowa</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="8" data-duze="gal-p03-d.jpg" data-opis="Występ z zespołem" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Występ z zespołem"><img src="gal-p03.jpg" width="860" height="645" alt="Chórzystki w białych koszulach, czerwonych koralach i dżinsach śpiewają na scenie, za nimi gitarzysta i perkusja" loading="lazy" decoding="async"><span class="gl-podpis">Występ z zespołem</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="9" data-duze="gal-p05-d.jpg" data-opis="Śpiew przy mikrofonach" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Śpiew przy mikrofonach"><img src="gal-p05.jpg" width="860" height="645" alt="Sześć chórzystek śpiewa przy mikrofonach, w tle leśna dekoracja" loading="lazy" decoding="async"><span class="gl-podpis">Śpiew przy mikrofonach</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="10" data-duze="gal-p07-d.jpg" data-opis="Wieczorny koncert" data-miejsce="Dni Piastowa · maj 2026" aria-label="Powiększ: Wieczorny koncert"><img src="gal-p07.jpg" width="860" height="645" alt="Cztery chórzystki śpiewają przy jednym mikrofonie, zbliżenie" loading="lazy" decoding="async"><span class="gl-podpis">Wieczorny koncert</span></button></figure>
     </div>
   </div>
 
   <div class="gl-rozdzial">
-    <p class="gl-etykieta"><b>Otwarte Ogrody</b><span>Milanówek · Brwinów · czerwiec 2026</span></p>
+    <div class="gl-etykieta"><h3>Otwarte Ogrody</h3><span>Milanówek · Brwinów · czerwiec 2026</span></div>
     <div class="gl-siatka">
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="11" data-duze="gal-og01-d.jpg" data-opis="Koncert w Milanówku" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Koncert w Milanówku"><img src="gal-og01.jpg" width="860" height="573" alt="Koncert w Milanówku" loading="lazy" decoding="async"><span class="gl-podpis">Koncert w Milanówku</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="12" data-duze="gal-og02-d.jpg" data-opis="Na scenie Otwartych Ogrodów" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Na scenie Otwartych Ogrodów"><img src="gal-og02.jpg" width="860" height="645" alt="Na scenie Otwartych Ogrodów" loading="lazy" decoding="async"><span class="gl-podpis">Na scenie Otwartych Ogrodów</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="13" data-duze="gal-og03-d.jpg" data-opis="Chór w ogrodzie" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Chór w ogrodzie"><img src="gal-og03.jpg" width="860" height="573" alt="Chór w ogrodzie" loading="lazy" decoding="async"><span class="gl-podpis">Chór w ogrodzie</span></button></figure>
-      <figure class="gl-el"><button type="button" class="gl-btn" data-i="14" data-duze="gal-og04-d.jpg" data-opis="Przed występem" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Przed występem"><img src="gal-og04.jpg" width="645" height="860" alt="Przed występem" loading="lazy" decoding="async"><span class="gl-podpis">Przed występem</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="11" data-duze="gal-og01-d.jpg" data-opis="Koncert w Milanówku" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Koncert w Milanówku"><img src="gal-og01.jpg" width="860" height="573" alt="Chór śpiewa w jasnej sali, na pierwszym planie siedząca słuchaczka w czerwonej bluzce" loading="lazy" decoding="async"><span class="gl-podpis">Koncert w Milanówku</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="12" data-duze="gal-og02-d.jpg" data-opis="Na scenie Otwartych Ogrodów" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Na scenie Otwartych Ogrodów"><img src="gal-og02.jpg" width="860" height="645" alt="Chór na scenie w parku, dyrygentka stoi przed nim z uniesionymi rękami" loading="lazy" decoding="async"><span class="gl-podpis">Na scenie Otwartych Ogrodów</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="13" data-duze="gal-og03-d.jpg" data-opis="Chór w ogrodzie" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Chór w ogrodzie"><img src="gal-og03.jpg" width="860" height="573" alt="Cały chór pozuje do zdjęcia na trawniku w ogrodzie, w tle drzewa" loading="lazy" decoding="async"><span class="gl-podpis">Chór w ogrodzie</span></button></figure>
+      <figure class="gl-el"><button type="button" class="gl-btn" data-i="14" data-duze="gal-og04-d.jpg" data-opis="Przed występem" data-miejsce="Milanówek · Brwinów · czerwiec 2026" aria-label="Powiększ: Przed występem"><img src="gal-og04.jpg" width="645" height="860" alt="Dwie chórzystki w białych koszulach zaglądają do telefonu w oszklonej oranżerii" loading="lazy" decoding="async"><span class="gl-podpis">Przed występem</span></button></figure>
     </div>
   </div>
 </section>
@@ -1389,7 +1401,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
 .gl-rozdzial+.gl-rozdzial{margin-top:72px}
 .gl-etykieta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px;
   padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12)}
-.gl-etykieta b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;color:#fff}
+.gl-etykieta h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;color:#fff;display:inline;margin:0}
 .gl-etykieta span{font-family:'Syne',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.22em;
   text-transform:uppercase;color:var(--por)}
 /* murowanka z kolumn: zdjecia w naturalnych proporcjach, nic nie jest przycinane */
@@ -1430,7 +1442,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   .gl-wrap{padding:64px 16px 72px}
   .gl-naglowek{padding:0 8px;margin-bottom:36px}
   .gl-etykieta{padding:0 8px 10px}
-  .gl-etykieta b{font-size:22px}
+  .gl-etykieta h3{font-size:22px}
   .gl-siatka{column-gap:10px}
   .gl-el{margin-bottom:10px}
   .gl-podpis{display:none}
@@ -1465,11 +1477,24 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   lb.querySelector('.gl-lb-prev').addEventListener('click',function(){ pokaz(obecny-1); });
   lb.querySelector('.gl-lb-next').addEventListener('click',function(){ pokaz(obecny+1); });
   lb.addEventListener('click',function(e){ if(e.target===lb) zamk(); });
+  // przy otwartym podgladzie klawisz Tab krazy po jego przyciskach,
+  // nie ucieka na strone pod spodem
+  function przyciskiOkna(){
+    return [].slice.call(lb.querySelectorAll('button')).filter(function(b){
+      return b.offsetParent !== null;          // pomijamy ukryte, np. strzalki na telefonie
+    });
+  }
   document.addEventListener('keydown',function(e){
     if(lb.hidden) return;
-    if(e.key==='Escape') zamk();
-    else if(e.key==='ArrowRight') pokaz(obecny+1);
-    else if(e.key==='ArrowLeft') pokaz(obecny-1);
+    if(e.key==='Escape'){ zamk(); return; }
+    if(e.key==='ArrowRight'){ pokaz(obecny+1); return; }
+    if(e.key==='ArrowLeft'){ pokaz(obecny-1); return; }
+    if(e.key!=='Tab') return;
+    var f=przyciskiOkna(); if(!f.length) return;
+    var n=f.indexOf(document.activeElement);
+    if(n===-1){ e.preventDefault(); f[0].focus(); }
+    else if(e.shiftKey && n===0){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && n===f.length-1){ e.preventDefault(); f[0].focus(); }
   });
   var x0=null;
   lb.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
@@ -1485,12 +1510,12 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
   <p class="eyebrow">Repertuar</p>
   <h2 class="h2">Co śpiewamy</h2>
   <div class="rep-grid">
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Muzyka ludowa</div><div class="rep-desc">Pieśni z różnych stron Polski i muzyka słowiańska. Po góralsku też, na przykład „Idzie dysc”.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Piosenki warszawskie</div><div class="rep-desc">Przedwojenna Warszawa: trochę tęsknoty, dużo serca.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Musical i film</div><div class="rep-desc">Znane melodie w chóralnych aranżacjach.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Kolędy i pastorałki</div><div class="rep-desc">Od tych, które zna każdy, po takie, które rzadko się słyszy.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Muzyka współczesna</div><div class="rep-desc">W 2024 roku śpiewałyśmy na Warszawskiej Jesieni. Lubimy próbować nowych rzeczy.</div></div>
-    <div class="rep-item"><div class="rep-nr">&hearts;</div><div class="rep-name">Pieśni patriotyczne</div><div class="rep-desc">Śpiewamy je z powagą, kiedy wymaga tego okazja.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><h3 class="rep-name">Muzyka ludowa</h3><div class="rep-desc">Pieśni z różnych stron Polski i muzyka słowiańska. Po góralsku też, na przykład „Idzie dysc”.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><h3 class="rep-name">Piosenki warszawskie</h3><div class="rep-desc">Przedwojenna Warszawa: trochę tęsknoty, dużo serca.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><h3 class="rep-name">Musical i film</h3><div class="rep-desc">Znane melodie w chóralnych aranżacjach.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><h3 class="rep-name">Kolędy i pastorałki</h3><div class="rep-desc">Od tych, które zna każdy, po takie, które rzadko się słyszy.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><h3 class="rep-name">Muzyka współczesna</h3><div class="rep-desc">W 2024 roku śpiewałyśmy na Warszawskiej Jesieni. Lubimy próbować nowych rzeczy.</div></div>
+    <div class="rep-item"><div class="rep-nr">&hearts;</div><h3 class="rep-name">Pieśni patriotyczne</h3><div class="rep-desc">Śpiewamy je z powagą, kiedy wymaga tego okazja.</div></div>
   </div>
 </section>
 
@@ -1584,7 +1609,7 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
           <div class="pole"><label for="f-msg">Wiadomość *</label><textarea id="f-msg" name="msg" placeholder="Opowiedz nam więcej..." required></textarea></div>
           <button type="submit" class="btn-wyslij">Wyślij wiadomość</button>
         </form>
-        <div class="form-success" id="fs">
+        <div class="form-success" id="fs" role="status" tabindex="-1">
           <div class="form-success-i">🐓</div>
           <div class="form-success-t">Dziękujemy!</div>
           <div class="form-success-s">Odpiszemy, gdy tylko oderwiemy się od śpiewania.</div>
@@ -1593,6 +1618,8 @@ footer{background:#000;padding:28px 64px;display:flex;align-items:center;justify
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- STOPKA -->
 <footer>
@@ -1665,7 +1692,7 @@ async function handleSubmit(e){
     const dane=new URLSearchParams(new FormData(form)).toString();
     const res=await fetch('/',{method:'POST',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dane});
-    if(res.ok){form.style.display='none';document.getElementById('fs').style.display='block';}
+    if(res.ok){form.style.display='none';var fs=document.getElementById('fs');fs.style.display='block';fs.focus();}
     else{blad(form,btn);}
   }catch{blad(form,btn);}
 }

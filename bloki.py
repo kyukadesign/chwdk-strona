@@ -85,14 +85,15 @@ def galeria_html(d):
     cz, i = [], 0
     for al in d["albumy"]:
         cz.append('  <div class="gl-rozdzial">')
-        cz.append('    <p class="gl-etykieta"><b>%s</b><span>%s</span></p>' % (al["tytul"], al["podtytul"]))
+        cz.append('    <div class="gl-etykieta"><h3>%s</h3><span>%s</span></div>' % (al["tytul"], al["podtytul"]))
         cz.append('    <div class="gl-siatka">')
         for z in al["zdjecia"]:
             cz.append('      <figure class="gl-el"><button type="button" class="gl-btn" data-i="%d" data-duze="%s" '
                       'data-opis="%s" data-miejsce="%s" aria-label="Powiększ: %s"><img src="%s" width="%d" height="%d" '
                       'alt="%s" loading="lazy" decoding="async"><span class="gl-podpis">%s</span></button></figure>'
                       % (i, sciezka(z.get("duzy") or z.get("maly")), z.get("opis", ""), z.get("miejsce", ""), z.get("opis", ""),
-                         sciezka(z.get("maly") or z.get("duzy")), int(z.get("w") or 860), int(z.get("h") or 573), z.get("opis", ""), z.get("opis", "")))
+                         sciezka(z.get("maly") or z.get("duzy")), int(z.get("w") or 860), int(z.get("h") or 573),
+                         z.get("alt") or z.get("opis", ""), z.get("opis", "")))
             i += 1
         cz.append('    </div>')
         cz.append('  </div>')
@@ -119,14 +120,14 @@ def kalendarium_html(d):
         cz.append('    <div style="display:flex;gap:0;align-items:flex-start%s">' % ("" if ost else ";padding-bottom:40px"))
         cz.append('      <div style="%s">%s</div>' % (rok_st, rok))
         cz.append('      ' + kropka)
-        cz.append('      <div><p style="font-family:\'Cormorant Garamond\',serif;font-size:18px;font-weight:600;color:#fff;'
-                  'margin-bottom:5px">%s</p><p style="font-size:13px;color:#555;line-height:1.7">%s</p></div>' % (w.get("tytul", ""), w.get("opis", "")))
+        cz.append('      <div><h3 style="font-family:\'Cormorant Garamond\',serif;font-size:18px;font-weight:600;color:#fff;'
+                  'margin-bottom:5px">%s</h3><p style="font-size:13px;color:#555;line-height:1.7">%s</p></div>' % (w.get("tytul", ""), w.get("opis", "")))
         cz.append('    </div>')
         cz.append('')
     return "\n".join(cz)
 
 def repertuar_html(d):
-    return "\n".join('    <div class="rep-item"><div class="rep-nr">%s</div><div class="rep-name">%s</div>'
+    return "\n".join('    <div class="rep-item"><div class="rep-nr">%s</div><h3 class="rep-name">%s</h3>'
                      '<div class="rep-desc">%s</div></div>' % (k.get("nr", ""), k.get("nazwa", ""), k.get("opis", "")) for k in d["karty"])
 
 

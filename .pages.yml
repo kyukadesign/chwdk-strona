@@ -84,6 +84,7 @@ content:
               - { name: maly, label: Miniatura, type: image, description: "Zdjęcie 860 px" }
               - { name: duzy, label: Wersja do powiększenia, type: image, description: "To samo zdjęcie 1600 px" }
               - { name: opis, label: Podpis, type: string }
+              - { name: alt, label: Opis dla osób niewidomych, type: text, description: "Co widać na zdjęciu — czyta to program dla osób niewidomych" }
               - { name: miejsce, label: Miejsce i data, type: string }
               - { name: w, label: Szerokość miniatury, type: number }
               - { name: h, label: Wysokość miniatury, type: number }
