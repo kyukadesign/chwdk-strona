@@ -10,6 +10,16 @@
       "miejscowosc": "Brwinów",
       "miejsce": "Miejska Hala Sportowa",
       "opis": "Śpiewamy kolędy przed koncertem Pospieszalskich",
+      "wstep": "koncert Pospieszalskich jest biletowany",
+      "link": ""
+    },
+    {
+      "data": "2027-01-23",
+      "termin_opisowy": "",
+      "godzina": "16.00",
+      "miejscowosc": "Pruszków",
+      "miejsce": "Kościół św. Józefa Oblubieńca NMP, ul. Helenowska 3",
+      "opis": "Gala finałowa XXVII Przeglądu Kolęd i Pastorałek „Śpiewajmy i grajmy Mu”",
       "wstep": "",
       "link": ""
     },
@@ -24,8 +34,18 @@
       "link": ""
     },
     {
-      "data": "",
-      "termin_opisowy": "wiosna 2027",
+      "data": "2027-04-10",
+      "termin_opisowy": "",
+      "godzina": "",
+      "miejscowosc": "Podkowa Leśna",
+      "miejsce": "",
+      "opis": "Spektakl „Posłuchajcie, ludzie, mojej opowieści”",
+      "wstep": "",
+      "link": ""
+    },
+    {
+      "data": "2027-04-11",
+      "termin_opisowy": "",
       "godzina": "",
       "miejscowosc": "Podkowa Leśna",
       "miejsce": "",
