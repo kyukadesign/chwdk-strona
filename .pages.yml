@@ -27,6 +27,7 @@ content:
           - { name: opis, label: Co śpiewamy, type: string, description: "Nazwa koncertu albo krótki opis" }
           - { name: wstep, label: Wstęp, type: string, description: "np. wstęp wolny. Można zostawić puste" }
           - { name: link, label: Link do wydarzenia, type: string, description: "Można zostawić puste" }
+          - { name: bilety, label: Link do biletów, type: string, description: "Pełny adres, np. https://biletyna.pl/... Pokaże się przycisk „Kup bilet”. Można zostawić puste" }
 
   - name: dolacz
     label: Zaśpiewaj z nami

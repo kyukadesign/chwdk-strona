@@ -122,6 +122,8 @@ def _karta_koncertu(data, k, pierwszy=False):
         cz.append('        <p class="konc-gdzie">%s</p>' % gdzie)
     if k.get("wstep"):
         cz.append('        <p class="konc-wstep">%s</p>' % e(k["wstep"]))
+    if k.get("bilety"):
+        cz.append('        <p class="konc-bilety"><a href="%s" target="_blank" rel="noopener">Kup bilet</a></p>' % e(k["bilety"]))
     cz += ['      </div>', '    </li>']
     return "\n".join(cz)
 
